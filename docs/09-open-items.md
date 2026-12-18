@@ -5,8 +5,8 @@ Things that are deliberately undecided or still needed. The AI tool must ask or 
 ## A. Hero (brief now in docs/16; items below still open)
 - [x] Hero composition: **v4 decided 18 Dec 2026 (user direction, supersedes concept A)** — copy left, one full-height photo panel bleeding to the right edge (45%); mobile = copy first, full-width 4:5 panel below. **No route line, no clocks, no diptych, no two-city framing** (docs/16 v4 banner)
 - [x] Hero headline and supporting sentence: decided 18 Dec 2026 — headline "The route between your ambition and the right capital." (docs/16 §3 option 5); lead "A short conversation about your business and where we can help."
-- [x] Hero images: **exactly two** graded photos in the panel (user-supplied London Eye + Lekki-Ikoyi bridge; the aerial shot dropped 18 Dec 2026 — user: "just only two pics"); no caption/progress/`Fig.` text, photos interchanging only. Final licensed/shot subjects open in section B
-- [x] Signature motion for the hero: 1s crossfade / ~6s hold / slow settle from scale(1.05); no caption/progress (removed 18 Dec 2026), text-free pause on hover/focus only; reduced motion = first image only (built 18 Dec 2026)
+- [x] Hero images: **exactly two** graded photos in the panel — London Eye + Lagos aerial waterfront (user-selected 18 Dec 2026; the Lekki-Ikoyi bridge shot dropped). No caption/progress/`Fig.` text and **no pause/play control** — photos interchanging only. Final licensed/shot subjects open in section B
+- [x] Signature motion for the hero: 1s crossfade / ~6s hold / slow settle from scale(1.05); no caption/progress and no pause control (removed 18 Dec 2026); reduced motion = first image only (built 18 Dec 2026)
 - [x] Whether a secondary CTA appears beside the primary: yes — "Explore services" text link (docs/16 §1). Primary label is now "Book a consultation" (docs/12)
 - [x] **Positioning rule (user decision 18 Dec 2026): never tag CDE as operating "between two cities".** No London/Lagos framing in hero, footer, metadata or copy anywhere; photography may still show both places as subject matter. Enforced in Hero, Footer, `app/layout.tsx` metadata, DESIGN.md
 

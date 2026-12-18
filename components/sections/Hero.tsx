@@ -32,8 +32,8 @@ const PANEL_IMAGES: PanelImage[] = [
     alt: "The London Eye seen from the River Thames bank at golden hour.",
   },
   {
-    src: "/images/lagos-graded.jpg",
-    alt: "The Lekki-Ikoyi Link Bridge crossing the Lagos lagoon at golden hour, with the city skyline behind.",
+    src: "/images/lagos-aerial-graded.jpg",
+    alt: "The Lagos lagoon waterfront and skyline at sunset, seen from the air.",
   },
 ];
 
