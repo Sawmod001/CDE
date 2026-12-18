@@ -536,43 +536,26 @@
   .photo.is-active img { animation: photo-settle var(--dur-cycle) var(--ease-out-quint) both; }
   @keyframes photo-settle { from { transform: scale(1.05); } to { transform: scale(1); } }
 
-  /* Caption strip: solid ink so type never fights the photograph */
-  .photo-bar {
-    position: absolute; inset-inline: 0; inset-block-end: 0;
-    z-index: 2;
-    display: flex; align-items: center; gap: var(--spacing-s);
-    min-height: 2.75rem;
-    padding-inline: var(--spacing-s);
-    background: var(--color-ink);
-    color: var(--color-paper);
-  }
-  .photo-caption {
-    font-family: var(--font-mono);
-    font-size: var(--text-label);
-    letter-spacing: 0.08em;
-    color: var(--color-paper);
-    white-space: nowrap;
-  }
-  .photo-progress { display: flex; flex: 1; gap: var(--spacing-3xs); min-width: 3rem; }
-  .photo-seg { position: relative; flex: 1; height: 2px; background: var(--color-line-dark); overflow: hidden; }
-  .photo-seg.is-done { background: var(--color-gold); }
-  .photo-seg-fill {
-    position: absolute; inset: 0;
-    background: var(--color-gold);
-    transform: scaleX(0); transform-origin: 0 50%;
-    animation: seg-fill var(--dur-cycle) linear forwards;
-  }
-  @keyframes seg-fill { to { transform: scaleX(1); } }
-  .photo-panel.is-paused .photo-seg-fill { animation-play-state: paused; }
-
+  /* Pause control only — no caption/progress bar (user, 18 Dec 2026):
+     text-free, revealed on hover or keyboard focus; always on touch */
   .photo-pause {
+    position: absolute;
+    inset-block-end: var(--spacing-s);
+    inset-inline-end: var(--spacing-s);
+    z-index: 2;
     display: inline-flex; align-items: center; justify-content: center;
     min-width: 44px; min-height: 44px;
-    background: none; border: 0; padding: 0;
+    background: var(--color-ink); border: 0; padding: 0;
     color: var(--color-paper); cursor: pointer;
     border-radius: var(--radius-xs);
+    opacity: 0;
+    transition: opacity var(--dur-fast) var(--ease-out-quint);
   }
+  .photo-panel:hover .photo-pause,
+  .photo-pause:focus-visible { opacity: 1; }
+  .photo-panel.is-paused .photo.is-active img { animation-play-state: paused; }
   .photo-pause:hover { color: var(--color-brass); }
+  @media (hover: none) { .photo-pause { opacity: 1; } }
 
   @media (min-width: 64rem) {
     .hero { grid-template-columns: minmax(0, 1fr) 45%; }
@@ -596,12 +579,12 @@
 
   @media (prefers-reduced-motion: reduce) {
     .hero-actions, .photo-panel { animation: none; opacity: 1; clip-path: none; }
-    .photo.is-active img, .photo-seg-fill { animation: none; }
-    .photo-seg-fill { transform: scaleX(1); }
+    .photo.is-active img { animation: none; }
+    .photo-pause { display: none; } /* first image only — nothing to pause */
   }
   @media (scripting: none) {
     .hero-actions, .photo-panel { animation: none; opacity: 1; clip-path: none; }
-    .photo-bar, .photo-progress, .photo-pause { display: none; } /* controls need JS */
-    .photo.is-active img, .photo-seg-fill { animation: none; }
+    .photo-pause { display: none; } /* control needs JS */
+    .photo.is-active img { animation: none; }
   }
 }

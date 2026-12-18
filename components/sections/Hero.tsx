@@ -30,17 +30,10 @@ const PANEL_IMAGES: PanelImage[] = [
   {
     src: "/images/london-graded.jpg",
     alt: "The London Eye seen from the River Thames bank at golden hour.",
-    caption: "London",
   },
   {
     src: "/images/lagos-graded.jpg",
     alt: "The Lekki-Ikoyi Link Bridge crossing the Lagos lagoon at golden hour, with the city skyline behind.",
-    caption: "Lagos",
-  },
-  {
-    src: "/images/lagos-aerial-graded.jpg",
-    alt: "The Lagos lagoon waterfront and skyline at sunset, seen from the air.",
-    caption: "Lagos",
   },
 ];
 

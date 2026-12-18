@@ -5,13 +5,15 @@ import { useEffect, useState } from "react";
 
 // Full-height hero photo panel with crossfade slideshow (CDE direction,
 // 18 Dec 2026): 1s crossfade, ~6s hold (7s cycle), slow settle from a slight
-// zoom, caption "Fig. 01 / City", thin progress lines, pause control.
+// zoom. No caption, no Fig. numbers, no city names, no progress lines —
+// just the photographs interchanging (user direction 18 Dec 2026).
+// The only control is a text-free pause button, revealed on hover/focus
+// (WCAG 2.2.2 requires a way to stop auto-motion).
 // Reduced motion: first image only, no controls. Without JS: first image only.
 
 export type PanelImage = {
   src: string;
   alt: string;
-  caption: string;
 };
 
 const CYCLE_MS = 7000;
@@ -83,8 +85,6 @@ export function PhotoPanel({
     );
   }
 
-  const current = images[active];
-
   return (
     <div
       className={`photo-panel${paused ? " is-paused" : ""}`}
@@ -111,34 +111,16 @@ export function PhotoPanel({
           </figure>
         ))}
 
-        <div className="photo-bar">
-          <span className="photo-caption">
-            {`Fig. ${String(active + 1).padStart(2, "0")} / ${current.caption}`}
-          </span>
-          <span className="photo-progress" aria-hidden="true">
-            {images.map((_, i) => (
-              <span
-                key={i}
-                className={
-                  "photo-seg" +
-                  (i < active ? " is-done" : "") +
-                  (i === active ? " is-active" : "")
-                }
-              >
-                {i === active && <span className="photo-seg-fill" />}
-              </span>
-            ))}
-          </span>
-          <button
-            type="button"
-            className="photo-pause"
-            aria-pressed={paused}
-            aria-label={paused ? "Play slideshow" : "Pause slideshow"}
-            onClick={() => setPaused((p) => !p)}
-          >
-            {paused ? <PlayIcon /> : <PauseIcon />}
-          </button>
-        </div>
+        {/* Text-free pause control; hidden until hover or keyboard focus */}
+        <button
+          type="button"
+          className="photo-pause"
+          aria-pressed={paused}
+          aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+          onClick={() => setPaused((p) => !p)}
+        >
+          {paused ? <PlayIcon /> : <PauseIcon />}
+        </button>
       </div>
     </div>
   );

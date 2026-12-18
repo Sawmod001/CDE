@@ -6,7 +6,7 @@
 > The hero that replaced it:
 > - **Desktop:** headline + lead + buttons in the left column; **one full-height photo panel** bleeding to the right screen edge (45% column).
 > - **Mobile:** copy first, then a full-width **4:5** photo panel underneath.
-> - **Slideshow:** 2–3 images, 1s crossfade, ~6s hold (7s cycle), slow settle from `scale(1.05)`; caption `Fig. 01 / City`, thin gold progress lines, pause button on a solid ink strip.
+> - **Slideshow:** **two** images, 1s crossfade, ~6s hold (7s cycle), slow settle from `scale(1.05)`. **No caption, no "Fig. 01 / City" text, no progress lines — just the two photographs interchanging** (further user direction 18 Dec 2026). The only control is a text-free pause button revealed on hover/focus (WCAG 2.2.2).
 > - **Reduced motion:** first image only, no controls. **No JS:** first image only, bar hidden.
 > - **Images:** graded consistently (lower saturation, navy shadows — `scripts/grade-images.mjs`). Interim = user-supplied photos; preferred subjects (Canary Wharf glass at dusk, Victoria Island with the Eko Bridge, one real meeting frame) to be licensed or shot — logged in docs/09 B.
 > - Headline unchanged: **"The route between your ambition and the right capital."** (option 5); lead: "A short conversation about your business and where we can help."
