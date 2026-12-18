@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke">
+<path id="route" d="M60 90 C 380 -10, 820 40, 1140 270" stroke-dasharray="2 6" opacity=".55"/>
+<path d="M60 90 C 380 -10, 820 40, 1140 270" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/>
+<circle cx="60" cy="90" r="5" fill="currentColor" stroke="none"/><circle cx="60" cy="90" r="14" opacity=".35"/>
+<circle cx="1140" cy="270" r="5" fill="currentColor" stroke="none"/><circle cx="1140" cy="270" r="14" opacity=".35"/>
+</svg>

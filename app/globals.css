@@ -1,0 +1,5 @@
+/* Single source of truth: styles/tokens.css (Tailwind v4 @theme + tokens),
+   then styles/globals.css (base, layout primitives, components).
+   Never redefine tokens here or anywhere else (AGENTS.md rule 1). */
+@import "../styles/tokens.css";
+@import "../styles/globals.css";

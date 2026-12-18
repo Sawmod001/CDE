@@ -1,0 +1,126 @@
+# 09. Open items
+
+Things that are deliberately undecided or still needed. The AI tool must ask or use a marked placeholder; it must not invent these. Update this file as items are resolved.
+
+## A. Hero (brief now in docs/16; items below still open)
+- [x] Hero composition: decided 18 Dec 2026 — concept A "Two cities, one line" (docs/16 §1): typographic hero, route line with live clocks, offset photo diptych
+- [x] Hero headline and supporting sentence: decided 18 Dec 2026 — headline "The route between your ambition and the right capital." (docs/16 §3 option 5); lead per docs/16 §3
+- [ ] Number of images, subjects, orientation — 2 city photos decided and used (user-supplied, 4:5 cover crop); a separate 1080×1350 phone crop per city still missing (docs/16 §5)
+- [x] Signature motion for the hero: docs/16 §4 sequence, built 18 Dec 2026 (CSS only, reduced-motion guarded)
+- [x] Whether a secondary CTA appears beside the primary: yes — "Explore services" text link (docs/16 §1). Primary label is now "Book a consultation" (docs/12)
+
+## B. Images
+- [ ] Image inventory per page (count, subject, aspect ratio, owner of the source files)
+- [x] London and Lagos photography: two golden-hour photos received 18 Dec 2026 (London Eye + Lekki-Ikoyi bridge, 736×1308, processed to `public/images/`). Confirm licence/permission in the row below
+- [ ] Team portraits: same crop and grading; who shoots them?
+- [ ] Image licences and permissions on file — user-supplied 18 Dec 2026: two city photos, founder portrait, logo. Confirm CDE holds the rights
+- [ ] Alt text written by someone who knows the subject
+
+## C. Brand
+- [ ] Existing brand colours, logo files (SVG, light and dark versions), clear-space rules — JPEG mark received 18 Dec 2026 (500×500 white background; knocked out to transparent `public/brand/cde-mark.png`). SVG / light / dark versions still missing (docs/20); the grey mark is low-contrast on paper — confirm an ink-dark version for the header
+- [ ] Are the proposed fonts (Newsreader, IBM Plex Sans and Mono) approved, or does CDE have brand fonts?
+- [ ] Brand name usage: "CDE", "Capital Dipor-Exzie", "CDE Group"? Which appears where?
+- [ ] Favicon and app icon — can be generated from `public/brand/cde-mark.png` now; regenerate when the vector logo arrives
+
+## D. Content
+- [ ] Final copy for each page (or confirmation that the team edits existing text)
+- [ ] Confirmed figures for the proof band (and sources); only confirmed facts are published
+- [ ] Service descriptions, who each is for, process steps, FAQs (client team to supply or approve)
+- [ ] Case studies or engagements allowed to be shown, and how anonymised
+- [ ] Team bios and approved photos
+- [ ] Legal pages: privacy, cookies, terms, regulatory disclosures, fraud awareness
+- [ ] Migration scope: which blog articles carry over, which are retired
+- [ ] Office addresses, phone numbers and emails as they should appear
+- [x] Founder/partner statement for home: portrait RECEIVED 18 Dec 2026 — byte-identical to the live team-page photo, so the subject is Dipo Adagbada (`public/images/founder-dipo-adagbada.jpg`, 828×1024). Name and role confirmed: Founder/Senior Business Consultant. **Variant A APPROVED by CDE 18 Dec 2026, "almost two decades" confirmed** — copy ready in `content/founder-statement-drafts.md`
+- [ ] Do NOT migrate theme demo content: /our-team/ "Marcus Lee" and "Priya Kumar" (Unsplash stock) and the homepage testimonial "Nevinee Acotanza" are template demos, not real people (found 18 Dec 2026)
+- [ ] "Why CDE" three-point copy for home (home blueprint item 4)
+- [ ] Approved testimonial quote with attribution — or confirmation to omit (home blueprint item 9)
+- [ ] Confirm all 33 Editorials are approved to migrate and to be quoted on home (home blueprint item 8, docs/13)
+
+## E. Scope decisions
+- [ ] French in the first release? (affects routing, CMS fields and layout testing)
+- [ ] CMS choice: Sanity or Payload
+- [ ] CRM: HubSpot, Attio or none at launch
+- [ ] Analytics: Plausible or PostHog
+- [ ] Booking tool: Cal.com or the existing one
+- [ ] Insights: gated downloads or newsletter sign-up at launch?
+- [ ] Client login or portal: confirm out of scope
+- [ ] Dark mode: confirm out of scope for first release
+
+## F. Access and ownership
+- [ ] Domain registrar and DNS access; Vercel and CMS account owners
+- [ ] Email provider details for forms
+- [ ] Search Console and analytics access on the current site
+- [ ] Export of WordPress content and the full list of live URLs (for redirects)
+
+## G. Questions for the project owner
+1. Is there an existing brand guideline or logo pack, and should the colours and fonts above follow it?
+2. Which two or three pages matter most to the director, so they get the most polish first?
+3. Which sites does the director personally admire? (Helps calibrate tone against the benchmark set.)
+4. Who approves copy and regulatory wording, and how long does that take?
+5. Are there launch constraints (events, announcements) that fix a date?
+
+## I. From the live-site audit (docs/15)
+- [ ] Real office addresses (the site shows three different ones) and which appear in the footer — footer city/address block removed 18 Dec 2026 (user decision) until CDE confirms wording; re-add per docs/21 §3
+- [ ] Public email address (the footer link target is a placeholder) and one monitored inbox for forms
+- [ ] Phone numbers, hours and the time zone for hours
+- [ ] Which team profiles are real (two use stock-style photos and placeholder links); approved photos and bios
+- [ ] Which testimonials and client logos are genuine and approved (company names and permission)
+- [ ] Real social profile URLs, or remove
+- [ ] Official brand name usage (C.D-E, CDE, Capital Dipor-Exzie, CDE Tech)
+- [ ] Yoruba tagline in the title tag: wording, meaning, keep or retire — now a signature-system element (DESIGN.md): needs confirmed wording + English translation before it ships in the footer, 404 and email signatures
+- [ ] Hero sports metaphor ("Catch. Run. Touch Down."): keep, change or retire
+- [ ] "Business Valuation" button: what it is and where it leads
+- [ ] "Affiliates": content or remove
+- [ ] Service names (cards and pages differ)
+
+## J. Booking and calls to action (docs/12)
+- [x] Decided 17 Dec 2026: 30-minute consultation is the standard; 15-minute quick introduction optional; 5-minute offer retired
+- [ ] Is the consultation free? (affects button and reassurance wording)
+- [ ] Final primary button label, used everywhere
+- [ ] Who takes calls, in which cities, and available hours with time zone
+- [ ] Video platform or phone for calls
+- [ ] Messaging channel such as WhatsApp for first contact: yes or no
+- [ ] Booking tool: Cal.com (recommended start) or a tool CDE already pays for
+- [ ] Promised response time for enquiries (only if it can be kept)
+
+## K. Editorials (docs/13)
+- [ ] **Provenance of each of the 33 posts**: does CDE own or may it republish each one, and who really wrote it (owner says the shown authors do not match). Nothing migrates until confirmed (docs/13 section 3, step 0)
+- [ ] Final topic list (8 to 10) and whether Global Outlook is a series page
+- [ ] Which 8 to 10 posts get the editorial pass first
+- [ ] Publishing cadence
+- [ ] Newsletter sign-up: yes or no
+- [x] WordPress admin access: not required (decided 17 Dec 2026); 33 public posts can be copied from the published pages if needed
+- [ ] Confirm the three vacancies are closed or open and move them to Careers
+
+## L. Fonts (docs/14)
+- [ ] Are the finalists acceptable to the director after the type test
+- [ ] Is a paid typeface an option for CDE (a decision, with licence terms checked with the foundry)
+- [ ] Final tagline or short sentences to use in the type test
+
+## M. Brand assets (docs/20)
+- [ ] Original vector logo files and any brand guideline (the live site has only a PNG)
+- [ ] Is a symbol or monogram wanted
+- [ ] Final name usage; registered company name as displayed
+- [ ] Real social profile URLs
+- [ ] One-sentence brand description for metadata
+
+## N. Legal and compliance (docs/21)
+- [ ] Confirm the company record status (the register showed an active strike-off proposal and an overdue confirmation statement when read) and resolve it before launch
+- [ ] Registered office and any trading address to display
+- [ ] Nigerian entity details if one operates
+- [ ] Adviser review of regulated-activity and financial-promotion wording
+- [ ] Privacy notice, cookie policy, terms, accessibility statement, complaints and fraud wording
+- [ ] Nigerian data-regulator registration question
+- [ ] Named contact for data requests
+
+## O. Operations (docs/22)
+- [ ] Who owns the domain, DNS, hosting and CMS accounts
+- [ ] Email sending domain and DNS access for SPF, DKIM, DMARC
+- [ ] Who publishes and who approves content; staff handover training
+- [ ] Uptime and incident contact
+
+## H. Items that need re-checking before use
+- Library versions, CMS and tool pricing, and licence terms (GSAP, fonts) were not verified for this pack. Check on the day of installation.
+- Browser support claims (scroll-driven animations, View Transitions) should be checked against current support tables before relying on them.
+- The proposed palette and fonts are a recommendation, not an approved brand.

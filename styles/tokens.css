@@ -1,0 +1,151 @@
+/* ==========================================================================
+   CDE website: design tokens (Tailwind CSS v4, CSS-first configuration)
+   Import this file once from app/globals.css, before globals.css rules.
+   All fluid values are computed for a 360px to 1440px viewport range.
+   Formula: clamp(min, intercept + slope * 100vw, max)
+   Do NOT hard-code colours, font sizes or spacing in components.
+   Use the utilities these tokens generate (bg-ink, text-body, p-section...).
+   ========================================================================== */
+
+@import "tailwindcss";
+
+/* Fonts are injected by next/font as CSS variables (see docs/01-typography.md).
+   `inline` is required because these values reference other variables. */
+@theme static inline {
+  --font-display: var(--font-newsreader), "Newsreader Fallback", Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-plex-sans), "IBM Plex Sans Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+@theme static {
+  /* ---------- Colour (see docs/02-colour.md for contrast rules) ---------- */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-ink: #0a1628;              /* dark bands, headlines on light, footer */
+  --color-ink-2: #13233a;            /* raised surface on ink */
+  --color-ink-3: #1b2f4d;            /* hover surface on ink */
+  --color-paper: #f5f3ee;            /* default page background */
+  --color-paper-2: #ece9e1;          /* alternate band on paper */
+  --color-text: #1a1f2b;             /* body text on paper */
+  --color-muted: #566070;            /* secondary text on paper and paper-2 */
+  --color-hairline: #d9d5cb;         /* 1px decorative dividers on paper */
+  --color-hairline-strong: #8e897d;  /* form field borders and UI boundaries on paper (3.1:1) */
+  --color-line-dark: #2a3850;        /* decorative dividers on ink */
+  --color-soft: #c9ced8;             /* body text on ink */
+  --color-muted-dark: #8d97a8;       /* secondary text on ink */
+  --color-gold: #b8893b;             /* accent fill. Buttons on ink. Never text on paper */
+  --color-gold-hover: #c99a4a;
+  --color-brass: #c9973f;            /* small mono labels on ink (6.9:1). Never on paper */
+  --color-gold-d: #7a5716;           /* accent text on paper AND paper-2 (5.9:1 / 5.4:1, AA at every size) */
+  --color-error: #b42318;
+  --color-success: #1f6f43;
+
+  /* ---------- Type scale: 16px at 360 to 18px at 1440, ratio 1.2 to 1.25 ---------- */
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.14em;
+  --text-label--font-weight: 500;
+
+  --text-small: clamp(0.8331rem, 0.8108rem + 0.0991vw, 0.9rem);       /* step -1 */
+  --text-small--line-height: 1.5;
+
+  --text-body: clamp(1rem, 0.9583rem + 0.1852vw, 1.125rem);           /* step 0 */
+  --text-body--line-height: 1.6;
+
+  --text-lead: clamp(1.2rem, 1.1312rem + 0.3056vw, 1.4062rem);        /* step 1 */
+  --text-lead--line-height: 1.45;
+  --text-lead--font-weight: 300;
+
+  --text-h4: clamp(1.44rem, 1.3342rem + 0.4704vw, 1.7575rem);         /* step 2 */
+  --text-h4--line-height: 1.3;
+  --text-h4--letter-spacing: -0.005em;
+
+  --text-h3: clamp(1.7281rem, 1.5717rem + 0.6954vw, 2.1975rem);       /* step 3 */
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.01em;
+
+  --text-h2: clamp(2.0737rem, 1.8494rem + 0.9972vw, 2.7469rem);       /* step 4 */
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h2--font-weight: 300;
+
+  --text-h1: clamp(2.4881rem, 2.1731rem + 1.4vw, 3.4331rem);          /* step 5 */
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h1--font-weight: 300;
+
+  --text-display-s: clamp(2.125rem, 1.3333rem + 3.5185vw, 4.5rem);    /* 34 to 72 */
+  --text-display-s--line-height: 1.05;
+  --text-display-s--letter-spacing: -0.02em;
+  --text-display-s--font-weight: 300;
+
+  --text-display: clamp(2.5rem, 1.3333rem + 5.1852vw, 6rem);          /* 40 to 96, hero only */
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.025em;
+  --text-display--font-weight: 300;
+
+  /* ---------- Fluid space scale (base = step 0) ---------- */
+  --spacing-3xs: clamp(0.25rem, 0.2396rem + 0.0463vw, 0.2812rem);    /* 4 to 4.5 */
+  --spacing-2xs: clamp(0.5rem, 0.4792rem + 0.0926vw, 0.5625rem);     /* 8 to 9 */
+  --spacing-xs: clamp(0.75rem, 0.7188rem + 0.1389vw, 0.8438rem);     /* 12 to 13.5 */
+  --spacing-s: clamp(1rem, 0.9583rem + 0.1852vw, 1.125rem);          /* 16 to 18 */
+  --spacing-m: clamp(1.5rem, 1.4375rem + 0.2778vw, 1.6875rem);       /* 24 to 27 */
+  --spacing-l: clamp(2rem, 1.9167rem + 0.3704vw, 2.25rem);           /* 32 to 36 */
+  --spacing-xl: clamp(3rem, 2.875rem + 0.5556vw, 3.375rem);          /* 48 to 54 */
+  --spacing-2xl: clamp(4rem, 3.8333rem + 0.7407vw, 4.5rem);          /* 64 to 72 */
+  --spacing-3xl: clamp(6rem, 5.75rem + 1.1111vw, 6.75rem);           /* 96 to 108 */
+
+  /* Layout spacing: steeper slopes, used for page structure */
+  --spacing-gutter: clamp(1.25rem, 0.8333rem + 1.8519vw, 2.5rem);    /* page side margin: 20 to 40 */
+  --spacing-grid-gap: clamp(1rem, 0.6667rem + 1.4815vw, 2rem);       /* grid column gap: 16 to 32 */
+  --spacing-section: clamp(4rem, 2.3333rem + 7.4074vw, 9rem);        /* section block padding: 64 to 144 */
+  --spacing-section-lg: clamp(5.5rem, 3.1667rem + 10.3704vw, 12.5rem); /* big moments: 88 to 200 */
+
+  /* ---------- Breakpoints (use sparingly; fluid tokens do most of the work) ---------- */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 40rem;   /* 640 */
+  --breakpoint-md: 48rem;   /* 768: tablet, 8-column grid */
+  --breakpoint-lg: 64rem;   /* 1024: laptop, 12-column grid */
+  --breakpoint-xl: 80rem;   /* 1280 */
+  --breakpoint-2xl: 96rem;  /* 1536 */
+
+  /* ---------- Containers ---------- */
+  --container-page: 80rem;     /* 1280 content width */
+  --container-wide: 90rem;     /* 1440 full-bleed media limit */
+  --container-measure: 40rem;  /* about 65 characters of body text */
+
+  /* ---------- Radius: sharp by default ---------- */
+  --radius-*: initial;
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-full: 9999px;       /* round icon buttons only */
+
+  /* ---------- Motion ---------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* Non-utility variables */
+:root {
+  --dur-fast: 150ms;      /* hover, press, focus */
+  --dur-base: 250ms;      /* small UI changes */
+  --dur-medium: 400ms;    /* menus, drawers */
+  --dur-slow: 700ms;      /* reveals */
+  --dur-reveal: 1000ms;   /* signature moments */
+
+  --header-h: 4.5rem;          /* 72px expanded */
+  --header-h-compact: 3.5rem;  /* 56px compact and on phones */
+  --tap: 2.75rem;              /* 44px minimum touch target we design to */
+  --tap-lg: 3rem;              /* 48px primary buttons */
+
+  --z-base: 0;
+  --z-raised: 10;
+  --z-header: 50;
+  --z-menu: 60;
+  --z-modal: 70;
+  --z-toast: 80;
+}
