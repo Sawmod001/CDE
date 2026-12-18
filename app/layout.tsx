@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s | C.D-E",
   },
   description:
-    "C.D-E (Capital Dipor-Exzie) is a London and Lagos advisory and investment firm for African and European founders and SMEs, from private equity to business exits.",
+    "C.D-E (Capital Dipor-Exzie) is an advisory and investment firm for African and European founders and SMEs, from private equity to business exits.",
 };
 
 export default function RootLayout({

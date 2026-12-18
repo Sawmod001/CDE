@@ -42,13 +42,13 @@ rounded:   "0 for most chrome, 2px for buttons, inputs and tags, full only for r
 
 CDE's website should feel like a senior partner's office: calm, precise, confident, unhurried. Headlines are set in a light serif at generous size. Everything functional (navigation, forms, tables, buttons) uses a sturdy sans. Depth comes from whitespace, hairlines, colour contrast and photography, never from shadows or gradients.
 
-The firm connects Africa and Europe. The two cities, London and Lagos, are a recurring motif: in photography, in a simple line-map graphic and in the footer.
+The firm connects Africa and Europe. ~~The two cities, London and Lagos, are a recurring motif: in photography, in a simple line-map graphic and in the footer.~~ **Revised 18 Dec 2026 (user decision): never tag the company as operating "between two cities" — no two-city framing in copy, hero or footer. Photography may still show both places as subject matter; the framing is what is banned.
 
 # Signature system
 
 Four ownables make this site unmistakably CDE's. They appear as a set across the whole site, never as a hero-only trick (critique 2026-12-17, P1).
 
-1. **Route line with live clocks** — the dotted London↔Lagos arc with live local times (`assets/decor/route-london-lagos.svg`, docs/16). Appears in: hero, contact page, section dividers, loading state, Open Graph card. It is the site's connective tissue.
+1. **Route line with live clocks** — ~~the dotted London↔Lagos arc with live local times (`assets/decor/route-london-lagos.svg`, docs/16). Appears in: hero, contact page, section dividers, loading state, Open Graph card. It is the site's connective tissue.~~ **REMOVED from the hero, 18 Dec 2026 (user decision): the company must not be tagged as operating "between two cities", and the hero now runs a full-height photo panel instead (see docs/16 v4). Do not reintroduce the route line, clocks or two-city framing anywhere without CDE's explicit sign-off.**
 2. **Horse-in-ring mark** — the CDE logomark (docs/20). Appears in: header lockup, footer, favicon and app icons, booking panel watermark at ≤8% opacity. Never stretched, never recoloured, never without clear space. Requires the vector logo (docs/09 M).
 3. **Yoruba tagline** — "Ojúse láti dáàbò bò" (current title tag, docs/15; wording, meaning and English translation to be confirmed by CDE — docs/09). Appears in: footer lockup under the wordmark, 404 page, email signatures. IBM Plex Mono, label style, muted colour; always paired with the confirmed English translation.
 4. **Research archive** — 33 Editorials, confirmed CDE's own work (18 Dec 2026). Appears on: home (three recent pieces above the closing CTA, blueprint item 8), About, every service page (two related insights), the footer "Editorials" link, and as related articles on each article page. It is the firm's proof of thinking and is never an afterthought.

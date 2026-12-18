@@ -1,5 +1,18 @@
 # 16. Hero brief (v3, replaces earlier hero notes)
 
+> **v4 revision — 18 Dec 2026 (user direction, supersedes §1–§4 below):**
+> The "Two cities, one line" concept is **retired**. No route line, no live clocks, no mono "London and Lagos" label, no diptych, and **no two-city framing anywhere** — CDE must not be tagged as a firm operating between two cities (also recorded in DESIGN.md and docs/09).
+>
+> The hero that replaced it:
+> - **Desktop:** headline + lead + buttons in the left column; **one full-height photo panel** bleeding to the right screen edge (45% column).
+> - **Mobile:** copy first, then a full-width **4:5** photo panel underneath.
+> - **Slideshow:** 2–3 images, 1s crossfade, ~6s hold (7s cycle), slow settle from `scale(1.05)`; caption `Fig. 01 / City`, thin gold progress lines, pause button on a solid ink strip.
+> - **Reduced motion:** first image only, no controls. **No JS:** first image only, bar hidden.
+> - **Images:** graded consistently (lower saturation, navy shadows — `scripts/grade-images.mjs`). Interim = user-supplied photos; preferred subjects (Canary Wharf glass at dusk, Victoria Island with the Eko Bridge, one real meeting frame) to be licensed or shot — logged in docs/09 B.
+> - Headline unchanged: **"The route between your ambition and the right capital."** (option 5); lead: "A short conversation about your business and where we can help."
+>
+> Sections 1–4 remain as history only.
+
 The hero is the first four seconds of the site. The old hero (a slider with a sports metaphor, "Catch. Run. Touch Down.", and a stock image) is retired. This brief gives one recommended concept, two alternatives, copy options, the image direction, Pinterest search terms for the mood board, and the technical rules. Hero images are still to be sourced (see section 6); build the hero with clearly marked placeholder frames until they exist.
 
 ## 1. The idea: "Two cities, one line"

@@ -3,13 +3,15 @@
 Things that are deliberately undecided or still needed. The AI tool must ask or use a marked placeholder; it must not invent these. Update this file as items are resolved.
 
 ## A. Hero (brief now in docs/16; items below still open)
-- [x] Hero composition: decided 18 Dec 2026 — concept A "Two cities, one line" (docs/16 §1): typographic hero, route line with live clocks, offset photo diptych
-- [x] Hero headline and supporting sentence: decided 18 Dec 2026 — headline "The route between your ambition and the right capital." (docs/16 §3 option 5); lead per docs/16 §3
-- [ ] Number of images, subjects, orientation — 2 city photos decided and used (user-supplied, 4:5 cover crop); a separate 1080×1350 phone crop per city still missing (docs/16 §5)
-- [x] Signature motion for the hero: docs/16 §4 sequence, built 18 Dec 2026 (CSS only, reduced-motion guarded)
+- [x] Hero composition: **v4 decided 18 Dec 2026 (user direction, supersedes concept A)** — copy left, one full-height photo panel bleeding to the right edge (45%); mobile = copy first, full-width 4:5 panel below. **No route line, no clocks, no diptych, no two-city framing** (docs/16 v4 banner)
+- [x] Hero headline and supporting sentence: decided 18 Dec 2026 — headline "The route between your ambition and the right capital." (docs/16 §3 option 5); lead "A short conversation about your business and where we can help."
+- [x] Hero images: 2–3 graded photos in the panel (interim: user-supplied London Eye, Lekki-Ikoyi bridge, Lagos aerial — `scripts/grade-images.mjs`); final licensed/shot subjects open in section B
+- [x] Signature motion for the hero: 1s crossfade / ~6s hold / slow settle from scale(1.05), caption "Fig. 01 / City", gold progress lines, pause button; reduced motion = first image only (built 18 Dec 2026)
 - [x] Whether a secondary CTA appears beside the primary: yes — "Explore services" text link (docs/16 §1). Primary label is now "Book a consultation" (docs/12)
+- [x] **Positioning rule (user decision 18 Dec 2026): never tag CDE as operating "between two cities".** No London/Lagos framing in hero, footer, metadata or copy anywhere; photography may still show both places as subject matter. Enforced in Hero, Footer, `app/layout.tsx` metadata, DESIGN.md
 
 ## B. Images
+- [ ] **Hero panel final images (preferred subjects, user 18 Dec 2026):** (1) City of London / Canary Wharf glass at dusk, (2) Victoria Island with the Eko Bridge, (3) one real meeting frame. Licensed files or a CDE shoot — **not stock-mood sources**; must be graded consistently (lower saturation, navy shadows) like the interim set. Interim photos are placeholders until these land
 - [ ] Image inventory per page (count, subject, aspect ratio, owner of the source files)
 - [x] London and Lagos photography: two golden-hour photos received 18 Dec 2026 (London Eye + Lekki-Ikoyi bridge, 736×1308, processed to `public/images/`). Confirm licence/permission in the row below
 - [ ] Team portraits: same crop and grading; who shoots them?

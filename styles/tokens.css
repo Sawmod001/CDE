@@ -136,6 +136,7 @@
   --dur-medium: 400ms;    /* menus, drawers */
   --dur-slow: 700ms;      /* reveals */
   --dur-reveal: 1000ms;   /* signature moments */
+  --dur-cycle: 7000ms;    /* hero photo panel: 1s crossfade + 6s hold (PhotoPanel) */
 
   --header-h: 4.5rem;          /* 72px expanded */
   --header-h-compact: 3.5rem;  /* 56px compact and on phones */

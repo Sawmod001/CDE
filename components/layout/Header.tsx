@@ -51,13 +51,15 @@ export function Header() {
       <header className={`site-header${compact ? " is-compact" : ""}`}>
         <div className="container-page header-inner">
           <Link href="/" className="brand-lockup" aria-label="CDE home">
-            <Image
-              src="/brand/cde-mark.png"
-              alt=""
-              width={500}
-              height={500}
-              sizes="32px"
-            />
+            <span className="brand-mark">
+              <Image
+                src="/brand/cde-mark.png"
+                alt=""
+                width={500}
+                height={500}
+                sizes="(min-width: 64rem) 28px, 24px"
+              />
+            </span>
             <span className="brand-word">C.D-E</span>
           </Link>
 
@@ -142,13 +144,15 @@ export function Header() {
           >
             <div className="menu-head">
               <Link href="/" className="brand-lockup" aria-label="CDE home">
-                <Image
-                  src="/brand/cde-mark.png"
-                  alt=""
-                  width={500}
-                  height={500}
-                  sizes="32px"
-                />
+                <span className="brand-mark">
+                  <Image
+                    src="/brand/cde-mark.png"
+                    alt=""
+                    width={500}
+                    height={500}
+                    sizes="(min-width: 64rem) 28px, 24px"
+                  />
+                </span>
                 <span className="brand-word">C.D-E</span>
               </Link>
               <Dialog.Close className="menu-close">Close</Dialog.Close>

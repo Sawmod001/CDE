@@ -32,13 +32,13 @@ Primary: Services, Insights, About, Careers. CTA button: "Book a consultation" (
 ## 3. Page blueprints
 
 ### Home
-1. Hero (composition later): headline, one supporting sentence, primary CTA, optional secondary link. Signature: route line with live London/Lagos clocks (docs/16).
+1. Hero (composition later): headline, one supporting sentence, primary CTA, optional secondary link. ~~Signature: route line with live London/Lagos clocks (docs/16).~~ **Superseded 18 Dec 2026: hero is the split layout with a full-height photo panel (docs/16 v4); no route line, clocks or two-city framing.**
 2. Positioning statement: what CDE does for whom, in two sentences, `text-h2` serif.
 3. Services index (rows, six services).
-4. Why CDE: three points grounded in the two-city offer, hairline rows with mono labels. `TODO(content)` — approved copy from CDE (logged in docs/09 D).
+4. Why CDE: three points ~~grounded in the two-city offer~~, hairline rows with mono labels. `TODO(content)` — approved copy from CDE (logged in docs/09 D). *(Do not frame the points around "between two cities" — user decision 18 Dec 2026.)*
 5. Proof band (ink): 3 to 4 confirmed figures or capabilities. Only confirmed facts; placeholder figures until docs/18 data exists.
 6. Founder/partner statement: portrait, name, role, one paragraph in the firm's voice. `TODO(content)` — approved portrait and text required (logged in docs/09 D). Never invent.
-7. Two cities: London and Lagos graphic with a short line on each office.
+7. ~~Two cities: London and Lagos graphic with a short line on each office.~~ **FLAGGED 18 Dec 2026 (user decision): no two-city graphic — the item is out until CDE explicitly asks for it; the hero's photo panel carries the visual weight instead.**
 8. Thinking proof (the research archive): three recent Editorials (title, date, category) plus a line that the archive holds 33 pieces, linking to /insights/. Confirmed 18 Dec 2026 as CDE's own work — this is the firm's primary proof of thinking and sits above the closing CTA (signature system, DESIGN.md).
 9. Testimonial band: only if an approved, attributable quote exists; otherwise omit entirely.
 10. Closing CTA band (ink): one sentence plus the introduction button.

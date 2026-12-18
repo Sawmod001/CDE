@@ -300,8 +300,18 @@
     text-decoration: none; color: var(--color-ink);
     min-height: 44px;                    /* touch target */
   }
-  .brand-lockup img { width: auto; height: 1.75rem; }        /* 28px */
-  @media (min-width: 64rem) { .brand-lockup img { height: 2rem; } } /* 32px */
+  .brand-mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    inline-size: 2.25rem; block-size: 2.25rem;   /* 36px on phones */
+    background: var(--color-ink);                /* the light-grey mark needs an ink field to read */
+    border-radius: var(--radius-xs);
+    flex: none;
+  }
+  .brand-mark img { height: 1.5rem; width: auto; }
+  @media (min-width: 64rem) {
+    .brand-mark { inline-size: 2.75rem; block-size: 2.75rem; }  /* 44px */
+    .brand-mark img { height: 1.75rem; }
+  }
   .brand-word {
     font-family: var(--font-display);
     font-size: var(--text-h4); font-weight: 400; letter-spacing: 0.01em;
@@ -480,43 +490,23 @@
 }
 
 /* ==========================================================================
-   Hero — "Two cities, one line" (docs/16)
-   Sequence: 100ms words, 600ms route draw, 800ms clocks, 900ms actions,
-   1000ms diptych reveal (second +120ms). CSS only; LCP is the headline.
+   Hero — split layout: copy left, full-height photo panel bleeding to the
+   right edge (CDE direction 18 Dec 2026; replaces the two-city diptych).
+   Arrival: 100ms words, 200ms panel reveal, 500ms actions. CSS only.
    ========================================================================== */
 
 @layer components {
   .hero {
-    background: var(--color-paper);
-    padding-block: var(--spacing-l) var(--spacing-2xl);
-  }
-  @media (min-width: 64rem) {
-    .hero { padding-block: var(--spacing-2xl) var(--spacing-3xl); }
-  }
-
-  /* Phone first: single column, actions before route (order overrides) */
-  .hero-grid {
+    position: relative;
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--spacing-m);
+    background: var(--color-paper);
   }
-  .hero-headline { order: 0; }
-  .hero-actions { order: 1; }
-  .hero-route { order: 2; }
-  .hero-diptych { order: 3; }
 
+  .hero-copy {
+    padding: var(--spacing-l) var(--spacing-gutter) var(--spacing-xl);
+  }
   .hero-headline { margin: 0; max-width: 100%; }
-
-  .hero-route { color: var(--color-gold); margin-block-start: var(--spacing-s); }
-  .hero-route svg { width: 100%; height: auto; }
-
-  .city-clocks {
-    display: flex; justify-content: space-between; gap: var(--spacing-m);
-    margin: var(--spacing-s) 0 0;
-    max-width: none;
-  }
-  .city-clocks > div { display: flex; align-items: baseline; gap: var(--spacing-2xs); }
-  .city-clocks dd { margin: 0; }
 
   .hero-buttons {
     display: flex; flex-wrap: wrap; align-items: center;
@@ -524,67 +514,94 @@
     margin-block-start: var(--spacing-m);
   }
 
-  /* Diptych: 4:5 shots, 1px hairline between, crop marks on the outer corners */
-  .hero-diptych {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1px;
-    background: var(--color-hairline);
-    margin-block-start: var(--spacing-s);
-    align-self: start;
+  /* ---------- Photo panel: 4:5 block on phones, full-height right edge on desktop ---------- */
+  .photo-panel {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background: var(--color-ink);
+    animation: panel-in var(--dur-reveal) var(--ease-out-quint) 200ms both;
   }
-  .hero-shot { margin: 0; position: relative; aspect-ratio: 4 / 5; }
-  .hero-shot-frame {
-    position: absolute; inset: 0; overflow: hidden;
-    background: var(--color-paper-2);
+  @keyframes panel-in { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+
+  .photo-panel-frame { position: absolute; inset: 0; overflow: hidden; }
+
+  .photo {
+    position: absolute; inset: 0; margin: 0;
+    opacity: 0;
+    transition: opacity var(--dur-reveal) var(--ease-out-quint);
   }
-  .hero-shot-frame img { object-fit: cover; }
-  /* Second city image joins the next scene on phones (docs/16 §1) */
-  .hero-shot--offset { display: none; }
-  @media (min-width: 64rem) { .hero-shot--offset { display: block; } }
+  .photo.is-active { opacity: 1; }
+  .photo img { object-fit: cover; }
+  /* Slow settle from a slight zoom while the frame holds (PhotoPanel cycle) */
+  .photo.is-active img { animation: photo-settle var(--dur-cycle) var(--ease-out-quint) both; }
+  @keyframes photo-settle { from { transform: scale(1.05); } to { transform: scale(1); } }
+
+  /* Caption strip: solid ink so type never fights the photograph */
+  .photo-bar {
+    position: absolute; inset-inline: 0; inset-block-end: 0;
+    z-index: 2;
+    display: flex; align-items: center; gap: var(--spacing-s);
+    min-height: 2.75rem;
+    padding-inline: var(--spacing-s);
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .photo-caption {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: 0.08em;
+    color: var(--color-paper);
+    white-space: nowrap;
+  }
+  .photo-progress { display: flex; flex: 1; gap: var(--spacing-3xs); min-width: 3rem; }
+  .photo-seg { position: relative; flex: 1; height: 2px; background: var(--color-line-dark); overflow: hidden; }
+  .photo-seg.is-done { background: var(--color-gold); }
+  .photo-seg-fill {
+    position: absolute; inset: 0;
+    background: var(--color-gold);
+    transform: scaleX(0); transform-origin: 0 50%;
+    animation: seg-fill var(--dur-cycle) linear forwards;
+  }
+  @keyframes seg-fill { to { transform: scaleX(1); } }
+  .photo-panel.is-paused .photo-seg-fill { animation-play-state: paused; }
+
+  .photo-pause {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 44px; min-height: 44px;
+    background: none; border: 0; padding: 0;
+    color: var(--color-paper); cursor: pointer;
+    border-radius: var(--radius-xs);
+  }
+  .photo-pause:hover { color: var(--color-brass); }
 
   @media (min-width: 64rem) {
-    .hero-grid {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: var(--spacing-grid-gap);
-      row-gap: var(--spacing-m);
-      align-items: start;
+    .hero { grid-template-columns: minmax(0, 1fr) 45%; }
+    .hero-copy {
+      align-self: center;
+      padding-block: var(--spacing-2xl);
+      /* left edge aligned with .container-page without using 100vw
+         (col1 = 55% of the hero, so body width = 100% / 0.55) */
+      padding-inline-start: max(
+        var(--spacing-gutter),
+        calc((100% / 0.55 - var(--container-page)) / 2)
+      );
+      padding-inline-end: var(--spacing-l);
     }
-    .hero-headline,
-    .hero-route,
-    .hero-actions,
-    .hero-diptych { order: 0; }
-    .hero-headline { grid-column: 1 / 8; grid-row: 1; }
-    .hero-route { grid-column: 1 / 7; grid-row: 2; }
-    .hero-actions { grid-column: 1 / 6; grid-row: 3; }
-    .hero-diptych { grid-column: 8 / 13; grid-row: 1 / 4; grid-template-columns: 1fr 1fr; }
-    /* Offset the right shot from xl so the tops never align (docs/16 §1) */
-    @media (min-width: 80rem) {
-      .hero-shot--offset { margin-block-start: var(--spacing-xl); }
-    }
+    .photo-panel { aspect-ratio: auto; }
   }
 
-  /* ---------- Hero arrival sequence (docs/16 §4) ---------- */
-  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  /* ---------- Arrival sequence (revised 18 Dec 2026: no route or clocks) ---------- */
   @keyframes fade-up { from { opacity: 0; transform: translateY(0.75rem); } to { opacity: 1; transform: none; } }
-  @keyframes reveal-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
-  @keyframes shot-scale { from { transform: scale(1.08); } to { transform: scale(1); } }
-
-  .city-clocks { animation: fade-in var(--dur-slow) var(--ease-out-expo) 800ms both; }
-  .hero-actions { animation: fade-up var(--dur-slow) var(--ease-out-expo) 900ms both; }
-  .hero-shot { animation: reveal-in var(--dur-reveal) var(--ease-out-quint) 1000ms both; }
-  .hero-shot--offset { animation-delay: 1120ms; }
-  .hero-shot-frame img { animation: shot-scale var(--dur-reveal) var(--ease-out-quint) 1000ms both; }
-  .hero-shot--offset img { animation-delay: 1120ms; }
+  .hero-actions { animation: fade-up var(--dur-slow) var(--ease-out-expo) 500ms both; }
 
   @media (prefers-reduced-motion: reduce) {
-    .city-clocks, .hero-actions, .hero-shot, .hero-shot-frame img {
-      animation: none; opacity: 1; transform: none; clip-path: none;
-    }
+    .hero-actions, .photo-panel { animation: none; opacity: 1; clip-path: none; }
+    .photo.is-active img, .photo-seg-fill { animation: none; }
+    .photo-seg-fill { transform: scaleX(1); }
   }
   @media (scripting: none) {
-    .city-clocks, .hero-actions, .hero-shot, .hero-shot-frame img {
-      animation: none; opacity: 1; transform: none; clip-path: none;
-    }
+    .hero-actions, .photo-panel { animation: none; opacity: 1; clip-path: none; }
+    .photo-bar, .photo-progress, .photo-pause { display: none; } /* controls need JS */
+    .photo.is-active img, .photo-seg-fill { animation: none; }
   }
 }

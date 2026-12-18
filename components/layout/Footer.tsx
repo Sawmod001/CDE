@@ -26,18 +26,21 @@ export function Footer() {
       <div className="container-page footer-grid">
         <div className="footer-brand">
           <Link href="/" className="brand-lockup" aria-label="CDE home">
-            <Image
-              src="/brand/cde-mark.png"
-              alt=""
-              width={500}
-              height={500}
-              sizes="32px"
-            />
+            <span className="brand-mark">
+              <Image
+                src="/brand/cde-mark.png"
+                alt=""
+                width={500}
+                height={500}
+                sizes="(min-width: 64rem) 28px, 24px"
+              />
+            </span>
             <span className="brand-word">C.D-E</span>
           </Link>
+          {/* No two-city framing anywhere (user decision 18 Dec 2026) */}
           <p className="footer-desc">
-            Advisory and investment firm between London and Lagos, serving
-            African and European founders and SMEs.
+            Advisory and investment firm for African and European founders and
+            SMEs.
           </p>
           {/* Office lines removed 18 Dec 2026 (user decision): no city/address
               block until CDE confirms what to show — re-add per docs/21 §3. */}

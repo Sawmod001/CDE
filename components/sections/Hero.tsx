@@ -1,14 +1,17 @@
-import Image from "next/image";
 import type { CSSProperties } from "react";
 import { Button } from "@/components/ui/Button";
-import { CityClocks } from "@/components/ui/CityClocks";
+import { PhotoPanel, type PanelImage } from "@/components/ui/PhotoPanel";
 import { contact } from "@/content/site";
 
-// Hero (docs/16): concept A "Two cities, one line".
-// Headline chosen by CDE 18 Dec 2026 (docs/16 §3 option 5); diptych uses the
-// user-supplied London/Lagos photos (4:5 cover crop). Server-rendered: headline,
-// lead, button and a static route line exist without JavaScript. Motion sequence
-// per docs/16 §4 is CSS-only and reduced-motion guarded in globals.css.
+// Hero (docs/16, revised per CDE direction 18 Dec 2026):
+// - headline + lead + actions on the left, one full-height photo panel
+//   bleeding to the right screen edge (full-width 4:5 block on phones)
+// - crossfade slideshow: 1s fade, 6s hold, slow settle from slight zoom
+// - NO route line, NO clocks, NO two-city framing (CDE decision 18 Dec 2026)
+// - interim images: user-supplied photos, graded by scripts/grade-images.mjs;
+//   preferred subjects (Canary Wharf, Eko Bridge, a meeting frame) still to
+//   be licensed or shot — logged in docs/09 B
+// Server-rendered headline, lead and button; the panel is a small client leaf.
 
 const HEADLINE = [
   "The",
@@ -22,12 +25,29 @@ const HEADLINE = [
   "capital.",
 ];
 const LEAD = "A short conversation about your business and where we can help.";
-const ROUTE_D = "M60 90 C 380 -10, 820 40, 1140 270";
+
+const PANEL_IMAGES: PanelImage[] = [
+  {
+    src: "/images/london-graded.jpg",
+    alt: "The London Eye seen from the River Thames bank at golden hour.",
+    caption: "London",
+  },
+  {
+    src: "/images/lagos-graded.jpg",
+    alt: "The Lekki-Ikoyi Link Bridge crossing the Lagos lagoon at golden hour, with the city skyline behind.",
+    caption: "Lagos",
+  },
+  {
+    src: "/images/lagos-aerial-graded.jpg",
+    alt: "The Lagos lagoon waterfront and skyline at sunset, seen from the air.",
+    caption: "Lagos",
+  },
+];
 
 export function Hero() {
   return (
     <section className="hero min-h-hero" aria-labelledby="hero-heading">
-      <div className="container-page hero-grid">
+      <div className="hero-copy">
         <h1 id="hero-heading" className="text-display hero-headline">
           {HEADLINE.map((word, i) => (
             <span key={word + i}>
@@ -38,33 +58,6 @@ export function Hero() {
           ))}
         </h1>
 
-        <div className="hero-route">
-          <svg
-            className="route-line"
-            viewBox="0 0 1200 360"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1"
-            vectorEffect="non-scaling-stroke"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path d={ROUTE_D} strokeDasharray="2 6" opacity=".55" />
-            <path className="draw" d={ROUTE_D} pathLength={1} />
-            <circle cx="60" cy="90" r="5" fill="currentColor" stroke="none" />
-            <circle cx="60" cy="90" r="14" opacity=".35" />
-            <circle
-              cx="1140"
-              cy="270"
-              r="5"
-              fill="currentColor"
-              stroke="none"
-            />
-            <circle cx="1140" cy="270" r="14" opacity=".35" />
-          </svg>
-          <CityClocks />
-        </div>
-
         <div className="hero-actions">
           <p className="text-lead">{LEAD}</p>
           <div className="hero-buttons">
@@ -74,31 +67,9 @@ export function Hero() {
             </Button>
           </div>
         </div>
-
-        <div className="hero-diptych cropped">
-          <figure className="hero-shot">
-            <div className="hero-shot-frame">
-              <Image
-                src="/images/london-golden-hour.jpg"
-                alt="The London Eye seen from the River Thames bank at golden hour."
-                fill
-                sizes="(min-width: 64rem) 20vw, 100vw"
-                preload
-              />
-            </div>
-          </figure>
-          <figure className="hero-shot hero-shot--offset">
-            <div className="hero-shot-frame">
-              <Image
-                src="/images/lagos-golden-hour.jpg"
-                alt="The Lekki-Ikoyi Link Bridge crossing the Lagos lagoon at golden hour, with the city skyline behind."
-                fill
-                sizes="(min-width: 64rem) 20vw, 100vw"
-              />
-            </div>
-          </figure>
-        </div>
       </div>
+
+      <PhotoPanel images={PANEL_IMAGES} />
     </section>
   );
 }
