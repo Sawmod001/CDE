@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "Team",
   description:
     "The people behind C.D-E. TODO(content): approved meta description for the team page.",
+  alternates: { canonical: "/team/" },
 };
 
 export default function TeamPage() {

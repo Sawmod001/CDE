@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Capital",
   description:
     "Investment and capital market services from C.D-E. TODO(legal): compliance review pending.",
+  alternates: { canonical: "/capital/" },
 };
 
 const BLOCKS = [

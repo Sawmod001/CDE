@@ -18,7 +18,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = editorials.find((p) => p.slug === slug);
   if (!post) return { title: "Editorial not found" };
-  return { title: post.title, description: post.summary };
+  return {
+    title: post.title,
+    description: post.summary,
+    alternates: { canonical: `/editorials/${post.slug}/` },
+  };
 }
 
 export default async function EditorialPage({ params }: Props) {

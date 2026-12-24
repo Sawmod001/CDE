@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Careers",
   description: "Careers at C.D-E. TODO(content): approved meta description.",
+  alternates: { canonical: "/careers/" },
 };
 
 export default function CareersPage() {

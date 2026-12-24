@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Editorials",
   description:
     "Analysis and outlook from C.D-E. TODO(content): approved meta description.",
+  alternates: { canonical: "/editorials/" },
 };
 
 export default function EditorialsPage() {

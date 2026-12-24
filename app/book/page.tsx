@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   title: "Book a Consultation",
   description:
     "Book a 30-minute consultation with C.D-E. TODO(content): approved meta description.",
+  alternates: { canonical: "/book/" },
 };
 
 export default function BookPage() {

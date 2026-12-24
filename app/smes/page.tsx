@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "SMEs",
   description:
     "Core services and packaged support for small and medium businesses from C.D-E.",
+  alternates: { canonical: "/smes/" },
 };
 
 const PACKAGES = [

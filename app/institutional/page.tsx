@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Institutional",
   description:
     "Data gathering, foreign company set-up and related institutional services from C.D-E.",
+  alternates: { canonical: "/institutional/" },
 };
 
 const BLOCKS = [

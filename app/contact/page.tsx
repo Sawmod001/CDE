@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Contact Us",
   description:
     "Contact C.D-E — send an enquiry or book a consultation. TODO(content): approved meta description.",
+  alternates: { canonical: "/contact/" },
 };
 
 export default function ContactPage() {

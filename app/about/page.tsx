@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "About Us",
   description:
     "Who C.D-E is, what the firm does and for whom. TODO(content): approved meta description.",
+  alternates: { canonical: "/about/" },
 };
 
 export default function AboutPage() {

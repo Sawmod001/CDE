@@ -47,7 +47,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const page = PAGES[slug];
   if (!page) return { title: "Not found" };
-  return { title: page.title, description: page.intro };
+  return {
+    title: page.title,
+    description: page.intro,
+    alternates: { canonical: `/legal/${slug}/` },
+  };
 }
 
 export default async function LegalPage({
