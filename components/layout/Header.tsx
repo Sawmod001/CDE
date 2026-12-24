@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import * as NavigationMenu from "@radix-ui/react-navigation-menu";
 import { Button } from "@/components/ui/Button";
-import { contact, primaryNav, services } from "@/content/site";
+import { brand, contact, primaryNav, servicePages } from "@/content/site";
 
 function Chevron() {
   return (
@@ -26,9 +26,11 @@ function MenuIcon() {
 }
 
 /**
- * Header (docs/04 §Header, docs/03 §7).
+ * Header (build prompt §2): logo | About Us | Team | Services (dropdown:
+ * SMEs, Institutional, Capital) | Editorials | Contact Us | Book a
+ * consultation. Careers is footer-only until the owner confirms.
  * Sticky, always visible; compacts past 100px on desktop.
- * Radix NavigationMenu for the Services mega panel, Radix Dialog for the
+ * Radix NavigationMenu for the Services panel, Radix Dialog for the
  * full-screen mobile menu (focus trap, Esc, body scroll lock included).
  */
 export function Header() {
@@ -46,11 +48,28 @@ export function Header() {
   const isCurrent = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
+  const servicesActive = servicePages.some((s) => pathname.startsWith(`/${s.slug}/`));
+
+  // Desktop order: About Us, Team, Services, Editorials, Contact Us
+  const [about, team, editorials, contactLink] = primaryNav;
+
+  const renderLink = (item: { href: string; label: string }) => (
+    <NavigationMenu.Item key={item.href} asChild>
+      <Link
+        className="nav-link"
+        href={item.href}
+        aria-current={isCurrent(item.href) ? "page" : undefined}
+      >
+        {item.label}
+      </Link>
+    </NavigationMenu.Item>
+  );
+
   return (
     <>
       <header className={`site-header${compact ? " is-compact" : ""}`}>
         <div className="container-page header-inner">
-          <Link href="/" className="brand-lockup" aria-label="CDE home">
+          <Link href="/" className="brand-lockup" aria-label={`${brand.lockup} home`}>
             <span className="brand-mark">
               <Image
                 src="/brand/cde-mark.png"
@@ -60,60 +79,44 @@ export function Header() {
                 sizes="(min-width: 64rem) 28px, 24px"
               />
             </span>
-            <span className="brand-word">C.D-E</span>
+            <span className="brand-word">{brand.lockup}</span>
           </Link>
 
-          {/* Desktop: Services mega + primary links + CTA (≥1024) */}
+          {/* Desktop: links + Services dropdown + CTA (≥1024) */}
           <NavigationMenu.Root className="nav-desktop" delayDuration={250}>
             <NavigationMenu.List className="nav-list">
+              {renderLink(about)}
+              {renderLink(team)}
+
               <NavigationMenu.Item>
-                <NavigationMenu.Trigger className="nav-trigger">
+                <NavigationMenu.Trigger
+                  className="nav-trigger"
+                  data-active={servicesActive ? "" : undefined}
+                >
                   Services <Chevron />
                 </NavigationMenu.Trigger>
                 <NavigationMenu.Content className="mega">
-                    <ul className="mega-grid">
-                      {services.map((service) => (
-                        <li key={service.slug}>
-                          <Link
-                            className="mega-link"
-                            href={`/services/${service.slug}/`}
-                            aria-current={
-                              pathname === `/services/${service.slug}/`
-                                ? "page"
-                                : undefined
-                            }
-                          >
-                            <span className="mega-title">{service.title}</span>
-                            <span className="mega-desc">{service.description}</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="mega-all">
-                      <Link
-                        className="nav-link"
-                        href="/services/"
-                        aria-current={
-                          pathname === "/services/" ? "page" : undefined
-                        }
-                      >
-                        All services →
-                      </Link>
-                    </p>
-                  </NavigationMenu.Content>
+                  <ul className="mega-grid">
+                    {servicePages.map((service) => (
+                      <li key={service.slug}>
+                        <Link
+                          className="mega-link"
+                          href={`/${service.slug}/`}
+                          aria-current={
+                            pathname === `/${service.slug}/` ? "page" : undefined
+                          }
+                        >
+                          <span className="mega-title">{service.title}</span>
+                          <span className="mega-desc">{service.description}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </NavigationMenu.Content>
               </NavigationMenu.Item>
 
-              {primaryNav.slice(1).map((item) => (
-                <NavigationMenu.Item key={item.href} asChild>
-                  <Link
-                    className="nav-link"
-                    href={item.href}
-                    aria-current={isCurrent(item.href) ? "page" : undefined}
-                  >
-                    {item.label}
-                  </Link>
-                </NavigationMenu.Item>
-              ))}
+              {renderLink(editorials)}
+              {renderLink(contactLink)}
             </NavigationMenu.List>
             <NavigationMenu.Viewport className="mega-viewport" />
           </NavigationMenu.Root>
@@ -134,7 +137,7 @@ export function Header() {
         </div>
       </header>
 
-      {/* Mobile: full-screen panel (docs/03 §7) */}
+      {/* Mobile: full-screen sheet, focus trapped by Radix Dialog (build prompt §2) */}
       <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
         <Dialog.Portal>
           <Dialog.Content
@@ -143,17 +146,17 @@ export function Header() {
             aria-label="Menu"
           >
             <div className="menu-head">
-              <Link href="/" className="brand-lockup" aria-label="CDE home">
+              <Link href="/" className="brand-lockup" aria-label={`${brand.lockup} home`}>
                 <span className="brand-mark">
                   <Image
                     src="/brand/cde-mark.png"
                     alt=""
                     width={500}
                     height={500}
-                    sizes="(min-width: 64rem) 28px, 24px"
+                    sizes="24px"
                   />
                 </span>
-                <span className="brand-word">C.D-E</span>
+                <span className="brand-word">{brand.lockup}</span>
               </Link>
               <Dialog.Close className="menu-close">Close</Dialog.Close>
             </div>
@@ -162,24 +165,31 @@ export function Header() {
               <li>
                 <Link
                   className="menu-link"
-                  href="/services/"
+                  href="/smes/"
                   aria-current={
-                    pathname.startsWith("/services/") ? "page" : undefined
+                    servicePages.some((s) => pathname.startsWith(`/${s.slug}/`))
+                      ? "page"
+                      : undefined
                   }
                 >
                   Services
                 </Link>
                 <ul className="menu-sub">
-                  {services.map((service) => (
+                  {servicePages.map((service) => (
                     <li key={service.slug}>
-                      <Link href={`/services/${service.slug}/`}>
+                      <Link
+                        href={`/${service.slug}/`}
+                        aria-current={
+                          pathname === `/${service.slug}/` ? "page" : undefined
+                        }
+                      >
                         {service.title}
                       </Link>
                     </li>
                   ))}
                 </ul>
               </li>
-              {primaryNav.slice(1).map((item) => (
+              {[about, team, editorials, contactLink].map((item) => (
                 <li key={item.href}>
                   <Link
                     className="menu-link"

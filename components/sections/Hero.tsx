@@ -55,7 +55,9 @@ export function Hero() {
           <p className="text-lead">{LEAD}</p>
           <div className="hero-buttons">
             <Button href={contact.ctaHref}>{contact.ctaLabel}</Button>
-            <Button href="/services/" variant="link" arrow>
+            {/* No /services/ index in the new sitemap (build prompt §2):
+                anchors to home section 3 */}
+            <Button href="#core-services" variant="link" arrow>
               Explore services
             </Button>
           </div>

@@ -5,7 +5,7 @@
 import { Newsreader, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 
 export const newsreader = Newsreader({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"], // latin-ext: accented/dotted names (Team page)
   style: ["normal", "italic"],
   axes: ["opsz"], // optical size axis (variable font)
   variable: "--font-newsreader",
@@ -14,14 +14,14 @@ export const newsreader = Newsreader({
 });
 
 export const plexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600"],
   variable: "--font-plex-sans",
   display: "swap",
 });
 
 export const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["500"],
   variable: "--font-plex-mono",
   display: "swap",

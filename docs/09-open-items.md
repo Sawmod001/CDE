@@ -122,6 +122,21 @@ Things that are deliberately undecided or still needed. The AI tool must ask or 
 - [ ] Who publishes and who approves content; staff handover training
 - [ ] Uptime and incident contact
 
+## P. Structure/build prompt (24 Dec 2026) — conflicts and questions
+Conflicts between the pasted build prompt and the user's later explicit decisions (built per the later decision until confirmed):
+- [ ] Prompt §3 asks for hero caption "Fig. 01 / London", progress ticks and a visible pause button — the user explicitly removed all of these on 18 Dec 2026 ("just the two pics interchanging only", "no need to add pause or play button"). **Built: no caption, no controls.** Confirm the prompt text is stale
+- [ ] Prompt §5 lists a London↔Lagos route line with live clocks as signature detail (1) — the user banned tagging the company as operating between two cities and removed the route/clocks on 18 Dec 2026. **Built: signature (2) only** (mono labels, hairlines, numbered sections 01/02/03). Confirm
+
+Questions from prompt §7 (do not guess):
+- [ ] Do Editorials (home §6) and Blog (home §8) show different content or the same? (built as separate sections with distinct placeholders until answered)
+- [ ] What exactly is the "Subsection of Core Services": service details, process/how-it-works, or packages? (built as a detail band per core service + link to SMEs packages)
+- [ ] Is Careers staying anywhere on the site? (currently: footer only, out of the main menu)
+- [ ] Package names, prices and inclusions for SMEs — never invent a price
+- [ ] The full Institutional service list (beyond Data Gathering, Foreign Company set-up) and the Capital service list
+- [ ] Partner and affiliate logos, with permission to show them (clearly labelled placeholder row until supplied)
+- [ ] Free or paid consultation, and the exact brand lock-up ("C.D-E" in header, full legal name in footer until confirmed)
+- [ ] Who approves copy and legal wording
+
 ## H. Items that need re-checking before use
 - Library versions, CMS and tool pricing, and licence terms (GSAP, fonts) were not verified for this pack. Check on the day of installation.
 - Browser support claims (scroll-driven animations, View Transitions) should be checked against current support tables before relying on them.

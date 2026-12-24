@@ -1,5 +1,7 @@
 # 06. Pages and content
 
+> **SUPERSEDED 24 Dec 2026 — the CDE structure/build prompt overrides the sitemap in §1 and the home blueprint in §3.** The live structure is 8 pages: Home, About Us, Team, SMEs, Institutional, Capital, Editorials, Contact Us (plus /book/, /careers/ footer-only, /legal/*). Home now runs the owner's 8-section list (slider, about, core services, subsection, about contd, editorials, partner logos, blog). Old §1/§3 remain as history; questions raised by the change are in docs/09 §P.
+
 Sitemap, page blueprints, content types and redirects. Copy is supplied by CDE; where it is missing, render a marked `TODO(content)` block. Do not invent names, figures, clients or quotes.
 
 ## 1. Sitemap

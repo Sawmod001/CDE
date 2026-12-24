@@ -1,16 +1,27 @@
-// Home page. Blueprint (10 items, trust layer included): docs/06 §3.
-// Item 1 (hero) built 18 Dec 2026; items 2-10 follow in the homepage phase.
+// Home page — 8 sections in owner order (build prompt §3, 24 Dec 2026;
+// supersedes the 10-item blueprint in docs/06 §3).
+// Band rhythm: paper (hero), paper-2, paper, paper-2, paper, INK (one only),
+// paper, paper-2. Never two ink bands adjacent.
 import { Hero } from "@/components/sections/Hero";
+import { HomeAbout } from "@/components/sections/HomeAbout";
+import { CoreServices } from "@/components/sections/CoreServices";
+import { CoreServicesDetail } from "@/components/sections/CoreServicesDetail";
+import { HomeAboutContd } from "@/components/sections/HomeAboutContd";
+import { FeaturedEditorials } from "@/components/sections/FeaturedEditorials";
+import { LogoMarquee } from "@/components/sections/LogoMarquee";
+import { LatestPosts } from "@/components/sections/LatestPosts";
 
 export default function HomePage() {
   return (
     <main id="main">
       <Hero />
-      <section className="section container-page">
-        <p className="label">
-          TODO(content): home items 2-10 — build per docs/06 §3 blueprint
-        </p>
-      </section>
+      <HomeAbout />
+      <CoreServices />
+      <CoreServicesDetail />
+      <HomeAboutContd />
+      <FeaturedEditorials />
+      <LogoMarquee />
+      <LatestPosts />
     </main>
   );
 }
