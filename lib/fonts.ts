@@ -6,7 +6,9 @@ import { Newsreader, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 
 export const newsreader = Newsreader({
   subsets: ["latin", "latin-ext"], // latin-ext: accented/dotted names (Team page)
-  style: ["normal", "italic"],
+  // No italic style: nothing on the site uses it — dropping it removes a
+  // ~147KB woff2 from the first-load preload set (Lighthouse, 27 Dec 2026).
+  style: ["normal"],
   axes: ["opsz"], // optical size axis (variable font)
   variable: "--font-newsreader",
   display: "swap",
