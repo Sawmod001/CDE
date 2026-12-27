@@ -42,7 +42,7 @@ export default function AboutPage() {
         </div>
       </Reveal>
 
-      <Reveal as="section" className="section section--paper-2">
+      <Reveal as="section" className="section section--alt">
         <div className="container-page split-section">
           <p className="label">02 / Approach</p>
           <div className="split-body">

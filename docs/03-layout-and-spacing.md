@@ -117,13 +117,14 @@ Rules:
 
 ## 6. Vertical rhythm of a page
 
-A page is a sequence of full-width **bands**, each one a `section`. Alternate band backgrounds to create rhythm without borders:
+A page is a sequence of full-width **bands**, each one a `section`. Alternate band backgrounds to create rhythm without borders (dark theme since 27 Dec 2026, docs/02 §5):
 
 ```
-paper → paper-2 → paper → ink → paper → ink (footer)
+ink → ink-2 → ink → ink-2 → ONE light band (paper) → ink (footer)
 ```
 
-- Never put two ink bands next to each other (merge them or separate by paper).
+- Exactly **one** light band (`.section--light`) per page — on the home page it is Editorials §6. Never two light bands next to each other.
+- Alternate navy bands (`ink` page background, `.section--alt` = `ink-2`) — never a visible seam between two identical bands; separate with the light band or a hairline.
 - Within a band: label → heading → body → content, aligned to the same left column.
 - One signature element per page (hero statement, large index, big figure). Everything else is quiet.
 - Add `section-lg` above and below a signature band; normal `section` elsewhere.
@@ -135,7 +136,7 @@ paper → paper-2 → paper → ink → paper → ink (footer)
 |---|---|
 | < 1024 | Logo left, menu button right (44px target). Full-screen menu panel opens from the right or top. 56px high |
 | ≥ 1024 | Logo left, primary links centre or right, one CTA ("Request an introduction") at far right. 72px high, 56px when scrolled |
-| Both | Always visible (spec decision 18 Dec 2026: never hides — the CTA must stay reachable); compacts to 56px past the first 100px on desktop. Background is paper with a hairline; transparent over an ink hero once that hero exists |
+| Both | Always visible (spec decision 18 Dec 2026: never hides — the CTA must stay reachable); compacts to 56px past the first 100px on desktop. Background is ink (navy) with a hairline, matching the page |
 
 ### Mobile menu
 Full-height panel using `100dvh`, large serif links (`text-h3`), 56px minimum row height, secondary links and contact details at the bottom, safe-area padding. Focus trap, `Esc` closes, scroll lock on `body` while open. Animate with `clip-path` or `transform`, 400ms, `ease-out-quint`.
@@ -233,8 +234,11 @@ Avoid: fixed pixel widths on containers, `100vw`, `vh` for full-height on phones
   </div>
 </section>
 
-// Dark band
-<section className="section section--ink on-dark">...</section>
+// Alternate band (raised navy)
+<section className="section section--alt">...</section>
+
+// The one light band (paper contrast — exactly one per page)
+<section className="section section--light">...</section>
 ```
 
 ## 13. Layout anti-patterns (do not ship)

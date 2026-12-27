@@ -8,7 +8,7 @@ import { coreServices } from "@/content/site";
 
 export function CoreServicesDetail() {
   return (
-    <Reveal as="section" className="section section--paper-2">
+    <Reveal as="section" className="section section--alt">
       <div className="container-page">
         <header className="section-head">
           <p className="label">03 / What each includes</p>

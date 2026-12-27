@@ -15,7 +15,7 @@ const PLACEHOLDER_POSTS = Array.from({ length: 6 }, (_, i) => ({
 
 export function LatestPosts() {
   return (
-    <Reveal as="section" className="section section--paper-2">
+    <Reveal as="section" className="section section--alt">
       <div className="container-page">
         <header className="section-head section-head--row">
           <div>

@@ -137,6 +137,13 @@ Questions from prompt §7 (do not guess):
 - [ ] Free or paid consultation, and the exact brand lock-up ("C.D-E" in header, full legal name in footer until confirmed)
 - [ ] Who approves copy and legal wording
 
+## Q. Decisions made (do not re-open)
+
+**Colour inversion — owner, 27 Dec 2026.** Main background changes from off-white (paper) to the dark navy (`ink` #0A1628), paired with the existing yellow-family accent `gold` #B8893B (no new palette). Owner answered both setup questions:
+- [x] Band rhythm: **navy bands + one light band** — page and sections are navy, alternate bands use `ink-2` (`.section--alt`), Editorials §6 is the single paper (`.section--light`) contrast band, footer stays navy with a hairline separation.
+- [x] Accent: **existing gold #B8893B** (5.77:1 on navy — already verified, no palette change).
+- Implemented: `color-scheme: dark`, navy body, paper headings, gold primary buttons, brass labels, two new tokens `error-on-dark`/`success-on-dark` (the light pair fails on navy). Recorded in docs/02 §1–§3, §5. Class changes: `section--paper-2` → `section--alt`; `.section--ink`/`on-dark` removed (navy is the default context now).
+
 ## H. Items that need re-checking before use
 - Library versions, CMS and tool pricing, and licence terms (GSAP, fonts) were not verified for this pack. Check on the day of installation.
 - Browser support claims (scroll-driven animations, View Transitions) should be checked against current support tables before relying on them.

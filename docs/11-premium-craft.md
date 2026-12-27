@@ -123,10 +123,9 @@ Asset: `assets/grain-192.png` and `assets/grain-192.webp` (192×192 greyscale no
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background-image: url("/textures/grain-192.webp");
   background-size: 192px 192px;
-  opacity: 0.05;                 /* paper: 0.04 to 0.06 */
+  opacity: 0.05;                 /* light band only (the one paper section): 0.04 to 0.06 */
   mix-blend-mode: multiply;
 }
-.section--ink.grain::before { opacity: 0.07; mix-blend-mode: screen; }  /* ink: 0.05 to 0.09; at 0.07 the texture is clearly visible in the style tile, start at 0.05 */
 ```
 
 Rules:

@@ -7,7 +7,7 @@ import { Reveal } from "@/components/motion/Reveal";
 
 export function HomeAbout() {
   return (
-    <Reveal as="section" className="section section--paper-2" delay={0}>
+    <Reveal as="section" className="section section--alt" delay={0}>
       <div className="container-page split-section">
         <p className="label">01 / About us</p>
         <div className="split-body">

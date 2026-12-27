@@ -14,9 +14,9 @@ Each component lists dimensions, states and behaviour. Use only tokens. Build wi
 | Transition | background and transform, 150ms, `ease-out-quint` |
 
 Variants:
-- `primary` on paper: bg ink, text paper; hover bg ink-3; active scale 0.98.
-- `primary` on ink (inside `.section--ink`): bg gold, text ink; hover gold-hover.
-- `secondary`: transparent, 1px ink border (paper on ink).
+- `primary` on the navy page (default): bg gold, text ink; hover bg gold-hover; active scale 0.98.
+- `primary` inside the light band (`.section--light`): bg ink, text paper; hover bg ink-3.
+- `secondary`: transparent, 1px paper border (ink inside the light band).
 - `link`: text only, underline offset 0.2em, arrow "→" that moves 4px right on hover.
 - Disabled and loading states: spinner replaced by text "Sending…"; width does not change.
 
@@ -34,7 +34,7 @@ Rules: one primary per band. Label is a verb phrase ("Request an introduction", 
 
 ## Footer
 
-Ink band, `on-dark`. Contents: logo; short descriptor; two office addresses (London, Lagos); link groups (Services, Insights, Company, Legal); regulatory and legal lines; social links; copyright. Links 44px tall on mobile. Include a "Back to top" text link. Legal text `text-small` in muted-dark.
+Navy (ink) by default with a hairline separation from the page. Contents: logo; short descriptor; two office addresses (London, Lagos); link groups (Services, Insights, Company, Legal); regulatory and legal lines; social links; copyright. Links 44px tall on mobile. Include a "Back to top" text link. Legal text `text-small` in muted-dark.
 
 ## Section header (eyebrow, heading, lead)
 

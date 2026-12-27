@@ -3,7 +3,7 @@ import { Reveal } from "@/components/motion/Reveal";
 
 // Home section 6 — Editorials (build prompt §3): one large + two small
 // cards; tag, title, one-line summary, date; "All editorials" link.
-// The ONE ink band on the home page (band rhythm rule).
+// The ONE light band on the navy page (band rhythm rule, docs/02 §5).
 // No posts ship until owner sign-off (docs/13, docs/09 K) — placeholders.
 
 type Placeholder = { tag: string; size: "large" | "small" };
@@ -16,7 +16,7 @@ const PLACEHOLDERS: Placeholder[] = [
 
 export function FeaturedEditorials() {
   return (
-    <Reveal as="section" className="section section--ink grain">
+    <Reveal as="section" className="section section--light grain">
       <div className="container-page">
         <header className="section-head">
           <p className="label">05 / Editorials</p>
@@ -44,7 +44,7 @@ export function FeaturedEditorials() {
         </div>
 
         <p className="section-foot">
-          <Link className="btn btn--link on-dark-link" href="/editorials/">
+          <Link className="btn btn--link" href="/editorials/">
             All editorials <span className="btn-arrow" aria-hidden="true">→</span>
           </Link>
         </p>

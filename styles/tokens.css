@@ -23,12 +23,12 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  --color-ink: #0a1628;              /* dark bands, headlines on light, footer */
-  --color-ink-2: #13233a;            /* raised surface on ink */
+  --color-ink: #0a1628;              /* DEFAULT page background (dark theme, owner 27 Dec 2026), footer */
+  --color-ink-2: #13233a;            /* alternate band (raised surface on ink) */
   --color-ink-3: #1b2f4d;            /* hover surface on ink */
-  --color-paper: #f5f3ee;            /* default page background */
-  --color-paper-2: #ece9e1;          /* alternate band on paper */
-  --color-text: #1a1f2b;             /* body text on paper */
+  --color-paper: #f5f3ee;            /* the ONE light contrast band + text on ink */
+  --color-paper-2: #ece9e1;          /* light band alternate, form panels on paper */
+  --color-text: #1a1f2b;             /* body text on paper (light band only) */
   --color-muted: #566070;            /* secondary text on paper and paper-2 */
   --color-hairline: #d9d5cb;         /* 1px decorative dividers on paper */
   --color-hairline-strong: #8e897d;  /* form field borders and UI boundaries on paper (3.1:1) */
@@ -39,8 +39,10 @@
   --color-gold-hover: #c99a4a;
   --color-brass: #c9973f;            /* small mono labels on ink (6.9:1). Never on paper */
   --color-gold-d: #7a5716;           /* accent text on paper AND paper-2 (5.9:1 / 5.4:1, AA at every size) */
-  --color-error: #b42318;
-  --color-success: #1f6f43;
+  --color-error: #b42318;            /* error text/borders on paper (4.9:1) */
+  --color-success: #1f6f43;          /* success on paper */
+  --color-error-on-dark: #f97066;    /* error on ink (6.5:1) — #b42318 fails at 2.8:1 */
+  --color-success-on-dark: #57c98a;  /* success on ink (8.7:1) — #1f6f43 fails at 2.9:1 */
 
   /* ---------- Type scale: 16px at 360 to 18px at 1440, ratio 1.2 to 1.25 ---------- */
   --text-label: 0.75rem;

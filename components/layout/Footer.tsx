@@ -24,7 +24,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="site-footer on-dark">
+    <footer className="site-footer">
       <div className="container-page footer-grid">
         <div className="footer-brand">
           <Link href="/" className="brand-lockup" aria-label={`${brand.legalName} home`}>

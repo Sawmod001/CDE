@@ -72,7 +72,7 @@ export default function SmesPage() {
       </div>
 
       {/* Packages subsection — price table */}
-      <Reveal as="section" className="section section--paper-2" id="packages">
+      <Reveal as="section" className="section section--alt" id="packages">
         <div className="container-page">
           <header className="section-head">
             <p className="label">Packages</p>
