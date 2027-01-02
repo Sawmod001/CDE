@@ -1,17 +1,21 @@
 import type { CSSProperties } from "react";
 import { Button } from "@/components/ui/Button";
+import { Typewriter } from "@/components/motion/Typewriter";
 import { PhotoPanel, type PanelImage } from "@/components/ui/PhotoPanel";
 import { contact } from "@/content/site";
 
 // Hero (docs/16, revised per CDE direction 18 Dec 2026):
-// - headline + lead + actions on the left, one full-height photo panel
-//   bleeding to the right screen edge (full-width 4:5 block on phones)
+// - headline + rotating typewriter lead + actions on the left, one
+//   full-height photo panel bleeding to the right screen edge
+//   (full-width 4:5 block on phones)
 // - crossfade slideshow: 1s fade, 6s hold, slow settle from slight zoom
 // - NO route line, NO clocks, NO two-city framing (CDE decision 18 Dec 2026)
 // - interim images: user-supplied photos, graded by scripts/grade-images.mjs;
 //   preferred subjects (Canary Wharf, Eko Bridge, a meeting frame) still to
 //   be licensed or shot — logged in docs/09 B
-// Server-rendered headline, lead and button; the panel is a small client leaf.
+// Server-rendered headline and button; the lead is a small client leaf
+// (Typewriter) that server-renders the first statement, so nothing is
+// hidden behind JavaScript.
 
 const HEADLINE = [
   "The",
@@ -24,7 +28,19 @@ const HEADLINE = [
   "right",
   "capital.",
 ];
-const LEAD = "A short conversation about your business and where we can help.";
+
+// Rotating lead (owner task, Jan 2027): five short value statements typed,
+// held, erased and replaced in a loop. Refined from the owner's drafts —
+// no dashes, no inflated claims, each anchored in what CDE actually does
+// (advice, capital, decisions, foundations, growth). Edit this array to
+// change the wording; edit components/motion/Typewriter.tsx for timings.
+const LEAD_PHRASES = [
+  "Practical advice for ambitious businesses.",
+  "A clearer path to the right capital.",
+  "Clarity before every major decision.",
+  "Business foundations built to last.",
+  "Guidance for every stage of growth.",
+];
 
 const PANEL_IMAGES: PanelImage[] = [
   {
@@ -52,7 +68,7 @@ export function Hero() {
         </h1>
 
         <div className="hero-actions">
-          <p className="text-lead">{LEAD}</p>
+          <Typewriter phrases={LEAD_PHRASES} />
           <div className="hero-buttons">
             <Button href={contact.ctaHref}>{contact.ctaLabel}</Button>
             {/* No /services/ index in the new sitemap (build prompt §2):

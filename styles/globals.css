@@ -1246,3 +1246,66 @@
     animation-delay: 0s !important;
   }
 }
+
+/* ==========================================================================
+   Rotating typewriter lead (home hero, Jan 2027)
+   Components/motion/Typewriter.tsx drives the phases; this block styles it.
+   Font is var(--font-mono) (IBM Plex Mono, already loaded for labels — zero
+   new bytes, keeps the three-family rule of docs/01 §9). To switch the line
+   to the serif voice, change the one font-family value below to
+   var(--font-display).
+   ========================================================================== */
+
+@layer components {
+  .typewriter {
+    position: relative;
+    display: grid;
+    font-family: var(--font-mono);
+    /* Weight comes from the `font-medium` utility on the element: Tailwind
+       generates .text-lead in the utilities layer (font-weight fallback
+       300), which beats any components-layer rule. 500 is the loaded
+       Plex Mono weight — crisp on navy where docs/01 §6 asks for 400
+       minimum on dark bands. */
+  }
+
+  /* Both children occupy the same grid cell: the block is exactly as tall
+     as the longest statement at every width, so rotating text never moves
+     the buttons below (zero CLS). */
+  .typewriter-sizer,
+  .typewriter-text {
+    grid-area: 1 / 1;
+  }
+
+  .typewriter-sizer {
+    visibility: hidden; /* in layout, out of the accessibility tree */
+  }
+
+  .typewriter-caret {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-inline-start: 0.15em;
+    background: var(--color-brass);
+    vertical-align: -0.15em;
+    animation: typewriter-blink 1.1s step-end infinite;
+  }
+
+  @keyframes typewriter-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* Reduced motion: static first statement, no caret (Typewriter also
+     never starts its timers). No JS: same static state. */
+  @media (prefers-reduced-motion: reduce) {
+    .typewriter-caret {
+      display: none;
+    }
+  }
+  @media (scripting: none) {
+    .typewriter-caret {
+      display: none;
+    }
+  }
+}
