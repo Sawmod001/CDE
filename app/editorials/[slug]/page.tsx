@@ -11,9 +11,18 @@ import { editorials, BYLINE, type EditorialBlock } from "@/content/editorials";
 
 type Props = { params: Promise<{ slug: string }> };
 
-/** Plain text of an HTML block (TOC labels). */
+/** Plain text of an HTML block (TOC labels), entities decoded. */
 function stripTags(html: string): string {
-  return html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  return html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 type TocItem = { id: string; text: string };
