@@ -3,6 +3,7 @@
 // Band rhythm: paper (hero), paper-2, paper, paper-2, paper, INK (one only),
 // paper, paper-2. Never two ink bands adjacent.
 import type { Metadata } from "next";
+import { ViewTransition } from "react";
 import { Hero } from "@/components/sections/Hero";
 import { HomeAbout } from "@/components/sections/HomeAbout";
 import { CoreServices } from "@/components/sections/CoreServices";
@@ -20,15 +21,17 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <main id="main">
-      <Hero />
-      <HomeAbout />
-      <CoreServices />
-      <CoreServicesDetail />
-      <HomeAboutContd />
-      <FeaturedEditorials />
-      <LogoMarquee />
-      <LatestPosts />
-    </main>
+    <ViewTransition>
+      <main id="main">
+        <Hero />
+        <HomeAbout />
+        <CoreServices />
+        <CoreServicesDetail />
+        <HomeAboutContd />
+        <FeaturedEditorials />
+        <LogoMarquee />
+        <LatestPosts />
+      </main>
+    </ViewTransition>
   );
 }

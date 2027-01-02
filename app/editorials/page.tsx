@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
+import { ViewTransition } from "react";
+import { Reveal } from "@/components/motion/Reveal";
+import { CtaBand } from "@/components/sections/CtaBand";
+import { PageHero } from "@/components/sections/PageHero";
+import { SectionHead } from "@/components/sections/SectionHead";
 import { EditorialIndex } from "@/components/sections/EditorialIndex";
 
 // Editorials index (build prompt §4): filter by topic; article template at
-// /editorials/[slug]/. Empty until owner sign-off (docs/13).
+// /editorials/[slug]/. Empty until owner sign-off (docs/13). Band rhythm:
+// navy index + ONE light band (editorial policy) + closing CTA.
 
 export const metadata: Metadata = {
   title: "Editorials",
@@ -13,23 +19,49 @@ export const metadata: Metadata = {
 
 export default function EditorialsPage() {
   return (
-    <main id="main">
-      <header className="page-hero">
-        <div className="container-page">
-          <p className="label">Editorials</p>
-          <h1>Thinking from the desk</h1>
-          <p className="page-hero-lead">
-            Analysis, outlook and notes from C.D-E. TODO(content): approved
-            intro line.
-          </p>
-        </div>
-      </header>
+    <ViewTransition>
+      <main id="main">
+        <PageHero
+          label="Editorials"
+          heading="Thinking from the desk"
+          lead="Analysis, outlook and notes from C.D-E. TODO(content): approved intro line."
+          crumb={{ name: "Editorials", href: "/editorials/" }}
+        />
 
-      <section className="section">
-        <div className="container-page">
-          <EditorialIndex />
-        </div>
-      </section>
-    </main>
+        {/* The index: topic filter + cards (empty state until sign-off) */}
+        <Reveal as="section" className="section">
+          <div className="container-page">
+            <SectionHead
+              label="01 / Latest"
+              heading="All editorials"
+              note="TODO(content): the archive opens piece by piece as CDE confirms ownership of each one (docs/13)."
+            />
+            <EditorialIndex />
+          </div>
+        </Reveal>
+
+        {/* Editorial policy — the ONE light band */}
+        <Reveal as="section" className="section section--light grain">
+          <div className="container-page split-section">
+            <p className="label">02 / Editorial policy</p>
+            <div className="split-body">
+              <h2 className="statement">
+                Written by the desk, published when it is ready.
+              </h2>
+              <p className="text-lead">
+                TODO(content): how CDE approaches its editorials — what is
+                covered, how often, and who reviews each piece before it is
+                published.
+              </p>
+              <p className="flag">
+                TODO(content): editorial policy wording — docs/09, docs/13
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        <CtaBand />
+      </main>
+    </ViewTransition>
   );
 }

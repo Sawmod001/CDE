@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { editorials, BYLINE } from "@/content/editorials";
 
 // Editorial article template (build prompt §4): byline, date, reading time,
@@ -46,8 +47,9 @@ export default async function EditorialPage({ params }: Props) {
   };
 
   return (
-    <main id="main">
-      <article className="article">
+    <ViewTransition>
+      <main id="main">
+        <article className="article">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
@@ -104,7 +106,8 @@ export default async function EditorialPage({ params }: Props) {
             </ul>
           </footer>
         ) : null}
-      </article>
-    </main>
+        </article>
+      </main>
+    </ViewTransition>
   );
 }

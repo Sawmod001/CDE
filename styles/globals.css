@@ -927,3 +927,322 @@
     .photo.is-active img { animation: none; }
   }
 }
+
+/* ==========================================================================
+   Internal-page design system (premium upgrade, Jan 2027)
+   Shared patterns for the interior pages: split page hero with imagery,
+   image frames with crop marks, oversized statements, timeline, tenets,
+   figure band, closing CTA band, placeholder frames, booking panel.
+   Decoration per docs/19; spacing and type per docs/03 and docs/01.
+   Tokens only (AGENTS.md rule 1).
+   ========================================================================== */
+
+@layer components {
+  /* ---------- Lead paragraph (correction: markup used .text-lead but it had no definition) ---------- */
+  .text-lead {
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+    font-weight: var(--text-lead--font-weight);
+    color: var(--color-muted-dark);
+    max-width: var(--container-measure);
+  }
+  .section--light .text-lead { color: var(--color-muted); }
+
+  /* ---------- Section head with an optional action on the right (row layout) ---------- */
+  .section-head > div { display: grid; gap: var(--spacing-xs); }
+
+  /* ---------- Page hero: optional media column (image variant) ---------- */
+  .page-hero-grid { display: grid; gap: var(--spacing-xl); }
+  .page-hero-media { margin: 0; }
+  @media (min-width: 64rem) {
+    .page-hero--media .page-hero-grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--spacing-grid-gap);
+      align-items: center;
+    }
+  }
+
+  /* ---------- Image frame with crop marks (docs/19 §2 recipe) ---------- */
+  .image-frame {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 4 / 5;
+    background: var(--color-ink-2);
+  }
+  .image-frame-media { position: absolute; inset: 0; }
+  .image-frame-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.85);
+  }
+  .cropped::before,
+  .cropped::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--color-hairline-strong);
+    pointer-events: none;
+  }
+  .cropped::before { inset: -8px auto auto -8px; border-right: 0; border-bottom: 0; }
+  .cropped::after { inset: auto -8px -8px auto; border-left: 0; border-top: 0; }
+
+  /* ---------- Decorative motifs (docs/19 §2: mask technique; aria-hidden in markup) ---------- */
+  .decor {
+    display: block;
+    background: currentColor;
+    pointer-events: none;
+    -webkit-mask: var(--decor) no-repeat center / 100% 100%;
+    mask: var(--decor) no-repeat center / 100% 100%;
+  }
+  .decor-ticks {
+    --decor: url("/decor/ruler-ticks.svg");
+    height: 12px;
+    color: var(--color-line-dark);
+    margin-block-end: var(--spacing-l);
+  }
+  .decor-meridian {
+    --decor: url("/decor/meridian-arcs.svg");
+    aspect-ratio: 2 / 1;
+    color: var(--color-line-dark);
+  }
+
+  /* ---------- Statement: one oversized serif line (docs/01 display voice) ---------- */
+  .statement {
+    font-family: var(--font-display);
+    font-size: var(--text-display-s);
+    line-height: var(--text-display-s--line-height);
+    letter-spacing: var(--text-display-s--letter-spacing);
+    font-weight: 300;
+    color: var(--color-paper);
+    max-width: 24ch;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .section--light .statement { color: var(--color-ink); }
+
+  /* ---------- Timeline (about: history) ---------- */
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--color-line-dark);
+  }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-2xs);
+    padding-block: var(--spacing-m);
+    border-bottom: 1px solid var(--color-line-dark);
+  }
+  @media (min-width: 48rem) {
+    .timeline-item {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+      gap: var(--spacing-grid-gap);
+    }
+  }
+  .timeline-year {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--color-brass);
+    margin: 0;
+  }
+  .timeline-body { display: grid; gap: var(--spacing-2xs); align-content: start; }
+  .timeline-body h3 { font-size: var(--text-h4); font-weight: 400; }
+  .timeline-body p { font-size: var(--text-small); color: var(--color-muted-dark); }
+
+  /* ---------- Tenets: mission / vision / values, asymmetric on wide screens ---------- */
+  .tenets {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--spacing-l);
+  }
+  .tenet {
+    display: grid;
+    gap: var(--spacing-2xs);
+    align-content: start;
+    border-top: 1px solid var(--color-line-dark);
+    padding-block-start: var(--spacing-s);
+  }
+  .tenet-index {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--color-brass);
+  }
+  .tenet h3 { font-size: var(--text-h3); font-weight: 300; }
+  .tenet p { font-size: var(--text-small); color: var(--color-muted-dark); }
+  @media (min-width: 64rem) {
+    .tenets {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--spacing-grid-gap);
+    }
+    .tenet:first-child { grid-column: 1 / 7; grid-row: 1 / 3; }
+    .tenet:not(:first-child) { grid-column: 7 / 13; }
+    .tenet:first-child h3 { font-size: var(--text-h2); }
+  }
+  /* the one paper band */
+  .section--light .tenet { border-top-color: var(--color-hairline); }
+  .section--light .tenet-index { color: var(--color-gold-d); }
+  .section--light .tenet p { color: var(--color-muted); }
+
+  /* ---------- Closing CTA band (docs/19 §5: arcs right edge at 8%, dropped below 768px) ---------- */
+  .cta-band { position: relative; overflow: clip; }
+  .cta-inner {
+    position: relative;
+    display: grid;
+    gap: var(--spacing-l);
+    align-items: end;
+  }
+  .cta-copy { display: grid; gap: var(--spacing-xs); justify-items: start; }
+  .cta-note { font-size: var(--text-small); color: var(--color-muted-dark); }
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-m);
+  }
+  .cta-arcs {
+    position: absolute;
+    inset: auto 0 0 auto;
+    width: 50%;
+    color: var(--color-paper);
+    opacity: 0.08;
+    transform: scaleX(-1);
+    display: none;
+  }
+  @media (min-width: 48rem) { .cta-arcs { display: block; } }
+  @media (min-width: 64rem) {
+    .cta-inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .cta-actions { justify-self: end; }
+  }
+
+  /* ---------- Profile feature (team: the founder) ---------- */
+  .profile-feature { display: grid; gap: var(--spacing-xl); align-items: end; }
+  .profile-body {
+    display: grid;
+    gap: var(--spacing-s);
+    justify-items: start;
+    align-content: end;
+  }
+  .profile-name {
+    font-family: var(--font-display);
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    letter-spacing: var(--text-h1--letter-spacing);
+    font-weight: 300;
+    color: var(--color-paper);
+    margin: 0;
+  }
+  .profile-bio { color: var(--color-soft); }
+  @media (min-width: 64rem) {
+    .profile-feature {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--spacing-grid-gap);
+    }
+  }
+
+  /* ---------- Placeholder frame (docs/19: dot grid behind placeholder frames) ---------- */
+  .placeholder-frame {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: var(--spacing-2xs);
+    justify-items: center;
+    align-content: center;
+    text-align: center;
+    min-block-size: var(--spacing-section);
+    padding: var(--spacing-l);
+    border: 1px dashed var(--color-hairline-strong);
+  }
+  .placeholder-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--color-line-dark);
+    -webkit-mask: url("/decor/dot-grid.svg") repeat;
+    mask: url("/decor/dot-grid.svg") repeat;
+    opacity: 0.6;
+  }
+  .section--light .placeholder-frame::before { background: var(--color-hairline); }
+
+  /* ---------- Booking panel (/book/: crop marks around the panel, docs/19 §5) ---------- */
+  .booking-panel {
+    position: relative;
+    display: grid;
+    gap: var(--spacing-m);
+    justify-items: start;
+    background: var(--color-ink-2);
+    border: 1px solid var(--color-line-dark);
+    padding: var(--spacing-l);
+  }
+  @media (min-width: 48rem) { .booking-panel { padding: var(--spacing-xl); } }
+  .booking-panel .placeholder-frame { width: 100%; }
+
+  /* ---------- Price table on the one paper band (SMEs packages) ---------- */
+  .section--light .price-table th,
+  .section--light .price-table td {
+    border-bottom-color: var(--color-hairline);
+    color: var(--color-text);
+  }
+  .section--light .price-table thead th {
+    color: var(--color-muted);
+    border-bottom-color: var(--color-hairline-strong);
+  }
+  .section--light .price-table .price-cell { color: var(--color-ink); }
+  @media (max-width: 47.99rem) {
+    .section--light .price-table tr { border-bottom-color: var(--color-hairline); }
+    .section--light .price-table td::before { color: var(--color-muted); }
+  }
+
+  /* ---------- Stagger for timeline items and tenets inside a Reveal ---------- */
+  .reveal .timeline-item,
+  .reveal .tenet {
+    opacity: 0;
+    transform: translateY(0.75rem);
+    transition:
+      opacity var(--dur-slow) var(--ease-out-expo) calc(var(--i, 0) * 80ms),
+      transform var(--dur-slow) var(--ease-out-expo) calc(var(--i, 0) * 80ms);
+  }
+  .reveal.is-inview .timeline-item,
+  .reveal.is-inview .tenet { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal .timeline-item,
+    .reveal .tenet { opacity: 1; transform: none; transition: none; }
+  }
+  @media (scripting: none) {
+    .reveal .timeline-item,
+    .reveal .tenet { opacity: 1; transform: none; transition: none; }
+  }
+}
+
+/* ==========================================================================
+   Page transitions — React <ViewTransition> (unnamed: default crossfade)
+   wrapped around the content of every page.tsx, never the layout.
+   250ms per docs/05. Browser back/forward intentionally skips the
+   animation (React popstate behaviour) to preserve scroll and forms.
+   ========================================================================== */
+::view-transition { pointer-events: none; }
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: var(--dur-base);
+  animation-timing-function: var(--ease-out-quint);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

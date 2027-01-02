@@ -17,12 +17,19 @@ export type ServiceBlockData = {
 export function ServiceBlock({
   block,
   ctaLabel = "Enquire about this service",
+  tone,
 }: {
   block: ServiceBlockData;
   ctaLabel?: string;
+  /** Alternate the band (ink-2) for rhythm across stacked blocks. */
+  tone?: "alt";
 }) {
   return (
-    <Reveal as="section" className="section service-block" id={block.id}>
+    <Reveal
+      as="section"
+      className={`section service-block${tone === "alt" ? " section--alt" : ""}`}
+      id={block.id}
+    >
       <div className="container-page split-section">
         <p className="label">
           {block.index} / {block.title}

@@ -144,6 +144,19 @@ Questions from prompt §7 (do not guess):
 - [x] Accent: **existing gold #B8893B** (5.77:1 on navy — already verified, no palette change).
 - Implemented: `color-scheme: dark`, navy body, paper headings, gold primary buttons, brass labels, two new tokens `error-on-dark`/`success-on-dark` (the light pair fails on navy). Recorded in docs/02 §1–§3, §5. Class changes: `section--paper-2` → `section--alt`; `.section--ink`/`on-dark` removed (navy is the default context now).
 
+## R. Premium upgrade (Jan 2027) — placeholders added by the internal-page redesign
+Every interior page was redesigned into 5–6 distinctive sections. New visible placeholders introduced (all render as marked TODO blocks, nothing invented):
+- [ ] **About** — approved headline, positioning statement, who-we-are copy, figures band (3 figures + sources, docs/18), four history milestones (year + title + line), mission/vision/values wording, legal-entity confirmation
+- [ ] **Team** — team-page intro line, leadership intro, founder bio (Dipo Adagbada, docs/09 D), three team-member slots (name/role/bio/photo), culture copy
+- [ ] **SMEs** — SMEs intro copy, per-service "what is included" lists (3 × 3), package names/prices/inclusions (docs/09 P — never invent a price)
+- [ ] **Institutional** — intro copy, descriptions for Data Gathering and Foreign Company Set-Up, full service list (reserved frame, docs/09 P)
+- [ ] **Capital** — intro copy, descriptions for both named services, risk information + full service list (reserved legal frame, docs/21)
+- [ ] **Editorials** — intro line, editorial policy copy (docs/09 P, docs/13)
+- [ ] **Contact** — intro line, confirmed contact details/hours, office address confirmation (TODO(legal))
+- [ ] **Book** — who takes the calls + hours (docs/09 J), "who it is for" copy, booking-tool embed slot (TODO(tech), docs/09 J)
+- [ ] **Careers** — whether careers stays on the site, what-we-look-for qualities, vacancies or closing statement (docs/09 P)
+- [ ] **Closing CTA band** — appears on every interior page; heading/note are functional defaults ("Speak to the team" / "30 minutes, at a time that works for you."), flag if the owner wants different wording
+
 ## H. Items that need re-checking before use
 - Library versions, CMS and tool pricing, and licence terms (GSAP, fonts) were not verified for this pack. Check on the day of installation.
 - Browser support claims (scroll-driven animations, View Transitions) should be checked against current support tables before relying on them.

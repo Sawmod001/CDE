@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { legal } from "@/content/site";
 
 // Legal pages (build prompt §6): privacy, cookies, terms, accessibility,
@@ -64,38 +65,40 @@ export default async function LegalPage({
   if (!page) notFound();
 
   return (
-    <main id="main">
-      <header className="page-hero">
-        <div className="container-page">
-          <p className="label">Legal</p>
-          <h1>{page.title}</h1>
-        </div>
-      </header>
-
-      <section className="section">
-        <div className="container-page">
-          <p className="text-lead">{page.intro}</p>
-          <p className="flag">
-            TODO(legal): full wording required before launch — this page must
-            not go live with placeholder text
-          </p>
-
-          {page.preferences ? (
-            <div id="preferences" className="cookie-preferences">
-              <h2>Cookie preferences</h2>
-              <p>
-                TODO(legal): cookie consent controls — essential cookies only
-                until the owner approves anything else (docs/21).
-              </p>
-            </div>
-          ) : null}
-
-          <div className="legal-facts">
-            <p>{legal.companyLine}</p>
-            <p>{legal.registeredOffice}</p>
+    <ViewTransition>
+      <main id="main">
+        <header className="page-hero">
+          <div className="container-page">
+            <p className="label">Legal</p>
+            <h1>{page.title}</h1>
           </div>
-        </div>
-      </section>
-    </main>
+        </header>
+
+        <section className="section">
+          <div className="container-page">
+            <p className="text-lead">{page.intro}</p>
+            <p className="flag">
+              TODO(legal): full wording required before launch — this page must
+              not go live with placeholder text
+            </p>
+
+            {page.preferences ? (
+              <div id="preferences" className="cookie-preferences">
+                <h2>Cookie preferences</h2>
+                <p>
+                  TODO(legal): cookie consent controls — essential cookies only
+                  until the owner approves anything else (docs/21).
+                </p>
+              </div>
+            ) : null}
+
+            <div className="legal-facts">
+              <p>{legal.companyLine}</p>
+              <p>{legal.registeredOffice}</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </ViewTransition>
   );
 }
