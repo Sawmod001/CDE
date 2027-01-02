@@ -341,6 +341,7 @@
     border-bottom: 1px solid transparent; cursor: pointer;
   }
   .nav-trigger:hover, .nav-trigger[data-state="open"] { border-bottom-color: var(--color-hairline-strong); }
+  .nav-trigger[data-active] { border-bottom-color: var(--color-gold); } /* on a Services page */
   .nav-trigger svg { transition: transform var(--dur-fast) var(--ease-out-quint); }
   .nav-trigger[data-state="open"] svg { transform: rotate(180deg); }
 
@@ -356,6 +357,11 @@
   }
   .mega-viewport[data-state="open"] { pointer-events: auto; animation: mega-in var(--dur-base) var(--ease-out-quint); }
   @keyframes mega-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  /* Columns rise in sequence when the panel opens (--i per link) */
+  .mega-viewport[data-state="open"] .mega-link {
+    animation: menu-item-in var(--dur-base) var(--ease-out-expo) both;
+    animation-delay: calc(var(--i, 0) * 45ms);
+  }
   .mega {
     width: min(52rem, calc(100vw - 2 * var(--spacing-gutter)));
     background: var(--color-ink-2);
@@ -407,7 +413,25 @@
     overflow-y: auto;
   }
   .menu-panel[data-state="open"] { animation: menu-in var(--dur-medium) var(--ease-out-quint); }
-  @keyframes menu-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+  @keyframes menu-in { from { transform: translateX(100%); opacity: 0.5; } to { transform: translateX(0); opacity: 1; } }
+
+  /* Staggered link reveal (premium nav, 2 Jan 2027): items rise in sequence
+     after the sheet slides in. --i is set per item in Header.tsx. */
+  .menu-panel[data-state="open"] .menu-links li,
+  .menu-panel[data-state="open"] .menu-foot {
+    animation: menu-item-in var(--dur-slow) var(--ease-out-expo) both;
+    animation-delay: calc(140ms + var(--i, 0) * 55ms);
+  }
+  @keyframes menu-item-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    /* The global duration override does not cancel animation-delay, so the
+       stagger would leave items invisible during it — disable explicitly. */
+    .menu-panel[data-state="open"] .menu-links li,
+    .menu-panel[data-state="open"] .menu-foot,
+    .mega-viewport[data-state="open"] .mega-link {
+      animation: none; opacity: 1; transform: none;
+    }
+  }
 
   .menu-head { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h-compact); }
   .menu-close {
