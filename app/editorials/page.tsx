@@ -5,10 +5,21 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { SectionHead } from "@/components/sections/SectionHead";
 import { EditorialIndex } from "@/components/sections/EditorialIndex";
+import { editorials, topics, BYLINE, type EditorialMeta } from "@/content/editorials";
 
 // Editorials index (build prompt §4): filter by topic; article template at
-// /editorials/[slug]/. Empty until owner sign-off (docs/13). Band rhythm:
-// navy index + ONE light band (editorial policy) + closing CTA.
+// /editorials/[slug]/. The full archive is imported from WordPress (docs/13)
+// — metadata only is passed to the client index, never body text. Band
+// rhythm: navy index + ONE light band (editorial policy) + closing CTA.
+
+const posts: EditorialMeta[] = editorials.map((p) => ({
+  slug: p.slug,
+  title: p.title,
+  summary: p.summary,
+  topic: p.topic,
+  date: p.date,
+  readingTime: p.readingTime,
+}));
 
 export const metadata: Metadata = {
   title: "Editorials",
@@ -28,15 +39,15 @@ export default function EditorialsPage() {
           crumb={{ name: "Editorials", href: "/editorials/" }}
         />
 
-        {/* The index: topic filter + cards (empty state until sign-off) */}
+        {/* The index: topic filter + cards, server-rendered metadata */}
         <Reveal as="section" className="section">
           <div className="container-page">
             <SectionHead
               label="01 / Latest"
               heading="All editorials"
-              note="TODO(content): the archive opens piece by piece as CDE confirms ownership of each one (docs/13)."
+              note={`${posts.length} pieces, newest first.`}
             />
-            <EditorialIndex />
+            <EditorialIndex posts={posts} topics={topics} byline={BYLINE} />
           </div>
         </Reveal>
 

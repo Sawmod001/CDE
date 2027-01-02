@@ -87,7 +87,9 @@ Things that are deliberately undecided or still needed. The AI tool must ask or 
 - [ ] Promised response time for enquiries (only if it can be kept)
 
 ## K. Editorials (docs/13)
-- [ ] **Provenance of each of the 33 posts**: does CDE own or may it republish each one, and who really wrote it (owner says the shown authors do not match). Nothing migrates until confirmed (docs/13 section 3, step 0)
+- [ ] **Provenance of each of the 33 posts**: does CDE own or may it republish each one, and who really wrote it (owner says the shown authors do not match). The 30 editorials were imported in full on the owner's instruction (2 Jan 2027) with a neutral "CDE" byline; per-post authorship/ownership is still to be confirmed before any personal byline is shown (docs/13 section 3, step 0)
+- [x] Import the 30 editorials in full from the WordPress REST API: done 2 Jan 2027 (30 posts, full bodies, original dates/slugs, 15 images with alt text); vacancies excluded
+- [ ] Route naming: docs/06 and docs/13 say `/insights/`, but the built and shipped site uses `/editorials/` everywhere (nav, canonicals, sitemap). Redirect targets in `data/blog-redirects.csv` were aligned to `/editorials/` on 2 Jan 2027 — confirm, then update the docs tables
 - [ ] Final topic list (8 to 10) and whether Global Outlook is a series page
 - [ ] Which 8 to 10 posts get the editorial pass first
 - [ ] Publishing cadence

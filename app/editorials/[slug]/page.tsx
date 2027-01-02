@@ -1,15 +1,83 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
-import { editorials, BYLINE } from "@/content/editorials";
+import { editorials, BYLINE, type EditorialBlock } from "@/content/editorials";
 
 // Editorial article template (build prompt §4): byline, date, reading time,
 // table of contents for long pieces, related pieces. Migrated posts show the
-// neutral "CDE" byline until ownership is confirmed. With the list empty,
-// every slug 404s until CDE signs off (docs/13).
+// neutral "CDE" byline until ownership is confirmed (docs/09 K).
 
 type Props = { params: Promise<{ slug: string }> };
+
+/** Plain text of an HTML block (TOC labels). */
+function stripTags(html: string): string {
+  return html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+}
+
+type TocItem = { id: string; text: string };
+type RenderedBlock =
+  | Extract<EditorialBlock, { kind: "image" }>
+  | { kind: "html"; id: string; html: string };
+
+/**
+ * Prepare a body for rendering:
+ * - body headings are demoted one level (h3/h4 -> h2/h3) so the page reads
+ *   h1 -> h2 with no skipped levels (docs/08 a11y), while CSS keeps their
+ *   original visual size;
+ * - headings get anchor ids for the table of contents;
+ * - when a piece has fewer than two headings, the TOC falls back to the
+ *   first few paragraphs (original template behaviour).
+ */
+function prepareBody(body: EditorialBlock[]): { toc: TocItem[]; blocks: RenderedBlock[] } {
+  const headingCount = body.reduce(
+    (n, block) =>
+      block.kind === "html" ? n + (block.html.match(/<h[34]\b/g) ?? []).length : n,
+    0,
+  );
+  const useHeadings = headingCount >= 2;
+
+  const toc: TocItem[] = [];
+  const blocks: RenderedBlock[] = [];
+  let h = 0;
+
+  body.forEach((block, i) => {
+    if (block.kind === "image") {
+      blocks.push(block);
+      return;
+    }
+    // demote first, then annotate ids (only when the TOC will link to them)
+    let html = block.html
+      .replace(/<\/?h3\b/g, (m) => m.replace("h3", "h2"))
+      .replace(/<\/?h4\b/g, (m) => m.replace("h4", "h3"));
+    if (useHeadings) {
+      html = html.replace(
+        /<(h[23])([^>]*)>([\s\S]*?)<\/\1>/g,
+        (full, tag, attrs, inner) => {
+          const text = stripTags(inner);
+          if (!text) return full; // empty heading: keep, no anchor
+          const id = `sec-${h++}`;
+          toc.push({ id, text });
+          return `<${tag}${attrs} id="${id}">${inner}</${tag}>`;
+        },
+      );
+    }
+    blocks.push({ kind: "html", id: `block-${i}`, html });
+  });
+
+  if (!useHeadings) {
+    for (const block of blocks) {
+      if (toc.length >= 6) break;
+      if (block.kind === "html") {
+        const text = stripTags(block.html);
+        if (text) toc.push({ id: block.id, text: text.slice(0, 48) });
+      }
+    }
+  }
+
+  return { toc, blocks };
+}
 
 export async function generateStaticParams() {
   return editorials.map((post) => ({ slug: post.slug }));
@@ -32,7 +100,10 @@ export default async function EditorialPage({ params }: Props) {
   if (!post) notFound();
 
   const related = editorials.filter((p) => p.slug !== post.slug).slice(0, 2);
-  const long = post.body.length > 4;
+  // Long piece = about 500 words or more. Block count is unreliable: some
+  // migrated posts wrap their whole body in one WordPress group block.
+  const long = post.readingTime >= 3;
+  const { toc, blocks } = prepareBody(post.body);
 
   // Article JSON-LD — only the visible piece (build prompt §6).
   const articleLd = {
@@ -69,15 +140,18 @@ export default async function EditorialPage({ params }: Props) {
         </header>
 
         <div className="container-page article-grid">
-          {long ? (
+          {long && toc.length > 1 ? (
             <nav className="article-toc" aria-labelledby="toc-heading">
               <h2 id="toc-heading" className="label">
                 Contents
               </h2>
               <ol>
-                {post.body.slice(0, 6).map((para, i) => (
-                  <li key={i}>
-                    <a href={`#para-${i}`}>{para.slice(0, 48)}…</a>
+                {toc.map((item) => (
+                  <li key={item.id}>
+                    <a href={`#${item.id}`}>
+                      {item.text}
+                      {item.text.length >= 48 ? "…" : ""}
+                    </a>
                   </li>
                 ))}
               </ol>
@@ -85,11 +159,25 @@ export default async function EditorialPage({ params }: Props) {
           ) : null}
 
           <div className="article-body">
-            {post.body.map((para, i) => (
-              <p key={i} id={`para-${i}`}>
-                {para}
-              </p>
-            ))}
+            {blocks.map((block, i) =>
+              block.kind === "image" ? (
+                <figure key={i}>
+                  <Image
+                    src={block.src}
+                    alt={block.alt}
+                    width={block.width}
+                    height={block.height}
+                    sizes="(min-width: 64rem) 640px, 100vw"
+                  />
+                </figure>
+              ) : (
+                <div
+                  key={i}
+                  id={block.id}
+                  dangerouslySetInnerHTML={{ __html: block.html }}
+                />
+              ),
+            )}
           </div>
         </div>
 

@@ -2,12 +2,18 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { editorials, topics, BYLINE, type Editorial } from "@/content/editorials";
+import type { EditorialMeta } from "@/content/editorials";
 
-// Editorial index with topic filter (build prompt §4). Renders an empty
-// state until owner sign-off — no post goes live without it (docs/13).
+// Editorial index with topic filter (build prompt §4). Server page passes
+// metadata only — body text never reaches the client bundle.
 
-function Card({ post }: { post: Editorial }) {
+type Props = {
+  posts: EditorialMeta[];
+  topics: string[];
+  byline: string;
+};
+
+function Card({ post, byline }: { post: EditorialMeta; byline: string }) {
   return (
     <Link className="editorial-index-card" href={`/editorials/${post.slug}/`}>
       <p className="label">{post.topic}</p>
@@ -16,7 +22,7 @@ function Card({ post }: { post: Editorial }) {
       <p className="editorial-meta">
         <time dateTime={post.date}>{post.date.slice(0, 10)}</time>
         {" · "}
-        {BYLINE}
+        {byline}
         {" · "}
         {post.readingTime} min read
       </p>
@@ -24,21 +30,19 @@ function Card({ post }: { post: Editorial }) {
   );
 }
 
-export function EditorialIndex() {
+export function EditorialIndex({ posts, topics, byline }: Props) {
   const [topic, setTopic] = useState<string>("All");
   const filtered = useMemo(
-    () => (topic === "All" ? editorials : editorials.filter((p) => p.topic === topic)),
-    [topic],
+    () => (topic === "All" ? posts : posts.filter((p) => p.topic === topic)),
+    [posts, topic],
   );
 
-  if (editorials.length === 0) {
+  if (posts.length === 0) {
     return (
       <div className="empty-state">
         <p className="label">Editorials</p>
         <p className="text-lead">
-          TODO(content): the editorial archive opens once CDE confirms
-          ownership of each piece (docs/13). Nothing is published before
-          sign-off.
+          TODO(content): the editorial archive is not published yet.
         </p>
       </div>
     );
@@ -62,7 +66,7 @@ export function EditorialIndex() {
 
       <div className="editorial-index-grid">
         {filtered.map((post) => (
-          <Card key={post.slug} post={post} />
+          <Card key={post.slug} post={post} byline={byline} />
         ))}
       </div>
     </>

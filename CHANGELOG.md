@@ -1,3 +1,12 @@
+# CHANGELOG v4 (2 January 2027): editorial archive imported in full
+
+- **30 editorials imported from WordPress** into `content/editorials.ts` (REST API export via `scripts/fetch-wp-posts.mjs`, generator `scripts/import-editorials.mjs`): complete body text, original titles, dates and slugs, newest first. Categories Editorials + Global Outlook; the 3 vacancies stay out of the feed (separate type, pending docs/09 K). Regenerable.
+- **15 inline images self-hosted** in `public/images/editorials/` with original dimensions, re-encoded from WordPress's 1-3 MB photographic PNGs to JPEG (19.4 MB → 1.9 MB in the repo); all 15 had empty alt on WordPress and now carry factual alt text (rule 4).
+- **Article template renders HTML blocks and images**: body headings demoted one level (h1 → h2 → h3, no skipped levels) while keeping their visual size, heading anchors feed the table of contents (paragraph-openers for pieces without headings), lists/rules/figures reset to tokens.
+- **Index stays lean**: `/editorials/` passes metadata only to the client filter — no body text in the browser bundle (page JS is at the site baseline, same as the homepage).
+- **Sitemap** now lists all 30 article URLs with their original publication dates. `data/blog-redirects.csv` targets aligned from `/insights/` to the built `/editorials/` route (docs/09 K, pending doc update).
+- Byline stays the neutral "CDE" until per-post provenance is confirmed (docs/13 step 0).
+
 # CHANGELOG v3 (17 December 2026): corrections, gap review, new modules
 
 ## Corrections requested by the project owner
